@@ -1,0 +1,3319 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lunarch — Kendi Evrenini Seç | Kitap, Çizgi Roman & Manga</title>
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0B12',
+            night: '#12121D',
+            twilight: '#181828',
+            nebula: '#261C4C',
+            plum: '#3A236A',
+            gold: '#F5B841',
+            goldHover: '#E5A62E',
+            cream: '#EFECE6',
+            silver: '#94A3B8'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      background-color: #0B0B12;
+      color: #EFECE6;
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    .hero-radial {
+      background: radial-gradient(circle at 72% 45%, rgba(58, 35, 106, 0.55) 0%, rgba(24, 24, 40, 0.25) 45%, rgba(11, 11, 18, 1) 80%);
+    }
+    .banner-radial {
+      background: linear-gradient(135deg, #1E173B 0%, #141224 55%, #1A1433 100%);
+    }
+    /* Kitap Kapağı Temaları (Görsel yüklenmezse yedek) */
+    .cover-dune {
+      background: linear-gradient(180deg, #271E46 0%, #583539 48%, #9B5434 74%, #1A1426 74.5%, #14101E 100%);
+    }
+    .cover-berserk {
+      background: #0D0E14;
+    }
+    .cover-watchmen {
+      background: #F5B841;
+    }
+    .cover-vagabond {
+      background: #EFECE6;
+    }
+    .cover-sandman {
+      background: linear-gradient(160deg, #2E1F63 0%, #1A133B 65%, #120E29 100%);
+    }
+    .cover-classic {
+      background: linear-gradient(160deg, #1E293B 0%, #0F172A 100%);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #0B0B12;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #2A2842;
+      border-radius: 999px;
+    }
+    @keyframes shuffleCard {
+      0% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-22px) rotate(-8deg); }
+      50% { transform: translateX(22px) rotate(8deg); }
+      75% { transform: translateX(-12px) rotate(-4deg); }
+      100% { transform: translateX(0) rotate(0deg); }
+    }
+    .shuffling {
+      animation: shuffleCard 0.45s ease-in-out infinite;
+    }
+    /* Ana Sayfa 3'lü Vitrin Kart Konumları ve Hover Hareketleri */
+    .hero-card-left {
+      transform: translateX(-124px) translateY(12px) rotate(-12deg);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .hero-card-left:hover {
+      transform: translateX(-132px) translateY(-6px) rotate(-8deg) scale(1.07);
+      z-index: 30;
+    }
+    .hero-card-center {
+      transform: translateY(-8px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .hero-card-center:hover {
+      transform: translateY(-18px) scale(1.07);
+      z-index: 30;
+    }
+    .hero-card-right {
+      transform: translateX(124px) translateY(12px) rotate(12deg);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .hero-card-right:hover {
+      transform: translateX(132px) translateY(-6px) rotate(8deg) scale(1.07);
+      z-index: 30;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold selection:text-obsidian">
+
+<!-- ==================== ÜST BİLDİRİM / SEPET POP-UP ==================== -->
+<div id="toastContainer" class="fixed top-20 right-4 sm:right-6 z-[80] flex flex-col gap-3 pointer-events-none max-w-sm w-full"></div>
+
+<!-- ==================== ÜST NAVİGASYON BAR ==================== -->
+<header class="sticky top-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    <!-- Sol: Marka Logosu -->
+    <button type="button" onclick="switchView('home')" class="flex items-center gap-3 text-left group shrink-0 cursor-pointer">
+      <div class="w-10 h-10 rounded-xl bg-night border border-white/10 flex items-center justify-center group-hover:border-gold/50 transition-colors">
+        <svg width="24" height="24" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 22 84 L 22 45 A 28 28 0 0 1 78 45 L 78 84" fill="none" stroke="#EFECE6" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M 62 25 A 13 13 0 1 0 71 46 A 11 11 0 1 1 62 25 Z" fill="#EFECE6"/>
+          <line x1="30" y1="56" x2="70" y2="56" stroke="#85838A" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 47 65 L 55 65 M 45 70 L 53 70 M 44 75 L 50 75" stroke="#85838A" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-cream block leading-none">Lunarch</span>
+        <span class="text-[10px] text-silver tracking-wider block mt-1 whitespace-nowrap">Kendi evrenini seç</span>
+      </div>
+    </button>
+
+    <!-- Orta: Navigasyon Bağlantıları -->
+    <nav class="hidden lg:flex items-center gap-6 text-xs font-medium text-silver">
+      <button type="button" onclick="openCatalog('Kitap')" class="nav-link hover:text-cream transition-colors whitespace-nowrap cursor-pointer">Kitap</button>
+      <button type="button" onclick="openCatalog('Çizgi Roman')" class="nav-link hover:text-cream transition-colors whitespace-nowrap cursor-pointer">Çizgi Roman</button>
+      <button type="button" onclick="openCatalog('Manga')" class="nav-link hover:text-cream transition-colors whitespace-nowrap cursor-pointer">Manga</button>
+      <button type="button" onclick="switchView('random')" class="nav-link text-gold hover:text-goldHover font-semibold transition-colors whitespace-nowrap cursor-pointer">Kendi Evrenini Seç</button>
+      <button type="button" onclick="switchView('community')" class="nav-link hover:text-cream transition-colors whitespace-nowrap cursor-pointer">Blog & Sohbet</button>
+    </nav>
+
+    <!-- Sağ: Arama, Favoriler, Sepet ve Giriş Yap -->
+    <div class="flex items-center gap-2.5 sm:gap-3">
+      <form onsubmit="handleHeaderSearch(event)" class="hidden md:flex items-center bg-night border border-white/10 rounded-full px-3.5 py-2 w-56 xl:w-64 focus-within:border-gold/50 transition-colors">
+        <input type="text" id="headerSearchInput" placeholder="Kitap, çizgi roman, manga ara" class="bg-transparent text-xs text-cream placeholder-silver/60 focus:outline-none w-full">
+        <button type="submit" class="text-silver hover:text-gold ml-2 cursor-pointer" title="Ara">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </button>
+      </form>
+
+      <!-- Favoriler Butonu -->
+      <button type="button" onclick="openWishlistModal()" class="relative p-2.5 rounded-full bg-night border border-white/10 hover:border-gold/50 text-cream transition-colors cursor-pointer" title="Favorilerim">
+        <i data-lucide="heart" class="w-4 h-4 text-rose-400"></i>
+        <span id="headerWishlistBadge" class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+      </button>
+
+      <!-- Tam Sayfa Sepet Butonu -->
+      <button type="button" onclick="openCartPage('items')" class="relative p-2.5 rounded-full bg-night border border-white/10 hover:border-gold/50 text-cream transition-colors cursor-pointer" title="Sepetim">
+        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+        <span id="headerCartBadge" class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-obsidian text-[10px] font-extrabold flex items-center justify-center">0</span>
+      </button>
+
+      <!-- Giriş Yap / Profil Butonu (Admin girişi de bunun içinde) -->
+      <button type="button" id="headerAuthBtn" onclick="handleHeaderAuthClick()" class="flex items-center gap-2 px-4 py-2 rounded-full bg-night hover:bg-twilight border border-white/10 hover:border-gold/40 text-xs font-semibold text-cream transition-colors whitespace-nowrap cursor-pointer">
+        <i data-lucide="user" class="w-3.5 h-3.5 text-gold"></i>
+        <span id="headerAuthLabel">Giriş Yap</span>
+      </button>
+
+      <!-- Mobil Menü Butonu -->
+      <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-full bg-night border border-white/10 text-cream cursor-pointer">
+        <i data-lucide="menu" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobil Açılır Menü -->
+  <div id="mobileMenu" class="hidden lg:hidden bg-night border-t border-white/5 px-4 py-4 space-y-3">
+    <form onsubmit="handleHeaderSearch(event)" class="flex items-center bg-obsidian border border-white/10 rounded-full px-3.5 py-2">
+      <input type="text" id="mobileSearchInput" placeholder="Kitap, çizgi roman, manga ara..." class="bg-transparent text-xs text-cream placeholder-silver/60 focus:outline-none w-full">
+      <button type="submit" class="text-gold ml-2"><i data-lucide="search" class="w-4 h-4"></i></button>
+    </form>
+    <div class="grid grid-cols-2 gap-2 text-xs font-medium">
+      <button type="button" onclick="openCatalog('Kitap'); toggleMobileMenu()" class="p-2.5 rounded-xl bg-obsidian text-left text-cream">Kitap</button>
+      <button type="button" onclick="openCatalog('Çizgi Roman'); toggleMobileMenu()" class="p-2.5 rounded-xl bg-obsidian text-left text-cream">Çizgi Roman</button>
+      <button type="button" onclick="openCatalog('Manga'); toggleMobileMenu()" class="p-2.5 rounded-xl bg-obsidian text-left text-cream">Manga</button>
+      <button type="button" onclick="switchView('random'); toggleMobileMenu()" class="p-2.5 rounded-xl bg-obsidian text-left text-gold font-semibold">Kendi Evrenini Seç</button>
+      <button type="button" onclick="switchView('community'); toggleMobileMenu()" class="p-2.5 rounded-xl bg-obsidian text-left text-cream col-span-2">Blog & Okur Sohbetleri</button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== ANA İÇERİK ALANI ==================== -->
+<main class="flex-1">
+
+  <!-- =========================================================
+       1. ANA SAYFA GÖRÜNÜMÜ (view-home)
+       ========================================================= -->
+  <div id="view-home" class="view-section">
+    <!-- Hero Alanı -->
+    <section class="hero-radial border-b border-white/5 py-12 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Sol Metin ve CTA -->
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-[11px] font-bold tracking-[0.22em] text-gold uppercase block">KİTAP · ÇİZGİ ROMAN · MANGA</span>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-cream leading-[1.1]">
+            Kendi evrenini seç.
+          </h1>
+          <p class="text-sm sm:text-base text-silver max-w-lg leading-relaxed">
+            Fantastik dünyalardan kült çizgi romanlara, klasik edebiyattan popüler manga serilerine; aradığın tüm evrenler Lunarch'ta.
+          </p>
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <button type="button" onclick="openCatalog('Tümü')" class="px-6 py-3.5 rounded-full bg-gold hover:bg-goldHover text-obsidian font-bold text-xs sm:text-sm transition-all shadow-lg shadow-gold/10 cursor-pointer">
+              Evrenleri Keşfet
+            </button>
+            <button type="button" onclick="switchView('random')" class="px-6 py-3.5 rounded-full bg-night hover:bg-twilight border border-white/10 hover:border-gold/40 text-cream font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer">
+              <span class="w-4 h-4 rounded-full border border-gold/60 flex items-center justify-center text-[10px] text-gold">☾</span>
+              Rastgele Bir Kitap Seç
+            </button>
+          </div>
+        </div>
+
+        <!-- Sağ: Tam 3 Kitaplı Ferah Vitrin (Dune, Sandman, Berserk) -->
+        <div class="lg:col-span-6 relative h-[320px] sm:h-[360px] flex items-center justify-center select-none">
+          <!-- Arka Dekoratif Hilal -->
+          <div class="absolute right-12 sm:right-20 top-4 text-cream/85 pointer-events-none">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </div>
+
+          <!-- 1. Sol Kart: Dune (Ortadaki karta kenardan temas edecek konumda) -->
+          <div onclick="openBookModal(1)" class="hero-card-left group cursor-pointer w-36 sm:w-44 h-52 sm:h-64 rounded-2xl overflow-hidden border border-white/15 shadow-2xl cover-dune absolute">
+            <img src="https://covers.openlibrary.org/b/isbn/9780441172719-L.jpg" onerror="this.style.display='none'" alt="Dune" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent flex flex-col justify-end p-3.5">
+              <span class="font-serif text-base font-bold text-cream leading-tight">Dune</span>
+              <span class="text-[9px] tracking-widest text-silver uppercase mt-0.5">FRANK HERBERT</span>
+            </div>
+          </div>
+
+          <!-- 2. Orta Kart: Sandman Cilt 1 -->
+          <div onclick="openBookModal(5)" class="hero-card-center group cursor-pointer w-40 sm:w-48 h-56 sm:h-[272px] rounded-2xl overflow-hidden border border-gold/40 shadow-2xl cover-sandman z-20 relative">
+            <img src="https://covers.openlibrary.org/b/isbn/9781401225759-L.jpg" onerror="this.style.display='none'" alt="Sandman Cilt 1" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent flex flex-col justify-end p-4">
+              <span class="font-serif text-lg font-bold text-cream leading-tight">Sandman</span>
+              <span class="text-[10px] tracking-widest text-gold uppercase mt-0.5">CİLT 1 · NEIL GAIMAN</span>
+            </div>
+          </div>
+
+          <!-- 3. Sağ Kart: Berserk Cilt 1 (Ortadaki karta kenardan temas edecek konumda) -->
+          <div onclick="openBookModal(2)" class="hero-card-right group cursor-pointer w-36 sm:w-44 h-52 sm:h-64 rounded-2xl overflow-hidden border border-white/15 shadow-2xl cover-berserk absolute">
+            <img src="https://covers.openlibrary.org/b/isbn/9781593070205-L.jpg" onerror="this.style.display='none'" alt="Berserk Cilt 1" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent flex flex-col justify-end p-3.5 text-right">
+              <span class="font-serif text-base font-bold text-cream leading-tight">Berserk</span>
+              <span class="text-[9px] tracking-widest text-silver uppercase mt-0.5">CİLT 1 · KENTARO MIURA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Öne Çıkanlar Vitrini -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex items-end justify-between mb-8">
+        <div>
+          <span class="text-[10px] font-bold tracking-[0.2em] text-gold uppercase block mb-1">VİTRİN</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cream">Öne çıkanlar</h2>
+        </div>
+        <button type="button" onclick="openCatalog('Tümü')" class="text-xs font-semibold text-gold hover:text-goldHover flex items-center gap-1 cursor-pointer">
+          Tümünü Gör <span>→</span>
+        </button>
+      </div>
+
+      <div id="featuredBooksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- JS ile doldurulacak -->
+      </div>
+    </section>
+
+    <!-- Bu Ayın Seçkisi: Sandman Cilt 1 -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+      <div class="banner-radial border border-white/10 rounded-3xl p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-4 lg:col-span-3 flex justify-center">
+          <div onclick="openBookModal(5)" class="cursor-pointer w-44 h-64 rounded-2xl overflow-hidden border border-white/15 shadow-2xl cover-sandman relative group">
+            <img src="https://covers.openlibrary.org/b/isbn/9781401225759-L.jpg" onerror="this.style.display='none'" alt="Sandman Cilt 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+        </div>
+        <div class="md:col-span-8 lg:col-span-9 space-y-4">
+          <span class="text-[10px] font-bold tracking-[0.2em] text-gold uppercase block">BU AYIN SEÇKİSİ</span>
+          <h3 class="font-serif text-3xl sm:text-4xl font-bold text-cream">Sandman Cilt 1</h3>
+          <p class="text-xs sm:text-sm text-silver font-medium">Neil Gaiman</p>
+          <p class="text-xs sm:text-sm text-silver/90 max-w-2xl leading-relaxed">
+            Rüyaların efendisi Morpheus'un esaretten kurtulup krallığını yeniden inşa etme yolculuğuyla başlayan, çizgi roman dünyasının en çok kopyalanan başyapıtlarından biri.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="button" onclick="addToCart(5)" class="px-6 py-3 rounded-full bg-gold hover:bg-goldHover text-obsidian font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+              Satın Al · 295 TL ↗
+            </button>
+            <button type="button" onclick="openBookModal(5)" class="px-5 py-3 rounded-full bg-obsidian/70 hover:bg-obsidian border border-white/10 text-cream text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+              Ürünü İncele
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Güvence Şeridi -->
+    <section class="border-y border-white/5 bg-night/40 py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex items-start gap-3.5">
+          <div class="p-2.5 rounded-xl bg-night border border-white/10 text-gold shrink-0"><i data-lucide="truck" class="w-5 h-5"></i></div>
+          <div>
+            <h4 class="text-xs font-bold text-cream">Hızlı Kargo</h4>
+            <p class="text-[11px] text-silver mt-1">500 TL üzeri ücretsiz kargo ve özenli koruyucu paketleme.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5">
+          <div class="p-2.5 rounded-xl bg-night border border-white/10 text-gold shrink-0"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+          <div>
+            <h4 class="text-xs font-bold text-cream">Güvenli Ödeme</h4>
+            <p class="text-[11px] text-silver mt-1">Kart veya kapıda ödeme seçenekleriyle şifreli alışveriş.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5">
+          <div class="p-2.5 rounded-xl bg-night border border-white/10 text-gold shrink-0"><i data-lucide="package-search" class="w-5 h-5"></i></div>
+          <div>
+            <h4 class="text-xs font-bold text-cream">Canlı Sipariş Takibi</h4>
+            <p class="text-[11px] text-silver mt-1">Takip kodunla siparişinin her aşamasını anlık izle.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5">
+          <div class="p-2.5 rounded-xl bg-night border border-white/10 text-gold shrink-0"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
+          <div>
+            <h4 class="text-xs font-bold text-cream">Rastgele Keşif</h4>
+            <p class="text-[11px] text-silver mt-1">Karar veremezsen evren senin yerine en uygun eseri seçer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bülten Aboneliği -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="banner-radial border border-white/10 rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 text-center lg:text-left">
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cream">Yeni evrenlerden ilk sen haberdar ol.</h3>
+          <p class="text-xs sm:text-sm text-silver">Yeni çıkan kitap, çizgi roman ve mangalar ile indirim kuponları aylık seçkiyle e-postanda.</p>
+        </div>
+        <form onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
+          <input type="email" id="newsletterEmail" required placeholder="E-posta adresin" class="w-full sm:w-72 px-4 py-3 rounded-full bg-obsidian border border-white/10 text-xs sm:text-sm text-cream placeholder-silver/60 focus:outline-none focus:border-gold/50">
+          <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-full bg-gold hover:bg-goldHover text-obsidian font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+            Abone Ol
+          </button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       2. KATALOG GÖRÜNÜMÜ (view-catalog)
+       ========================================================= -->
+  <div id="view-catalog" class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10 mb-8">
+      <div>
+        <span class="text-[10px] font-bold tracking-[0.2em] text-gold uppercase block mb-1">ARŞİV & KATALOG</span>
+        <h1 id="catalogTitle" class="font-serif text-3xl sm:text-4xl font-bold text-cream">Tüm Evrenler</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="filterCatalogCategory('Tümü')" data-cat="Tümü" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold border border-white/10 cursor-pointer">Tümü</button>
+        <button type="button" onclick="filterCatalogCategory('Kitap')" data-cat="Kitap" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold border border-white/10 cursor-pointer">Kitap</button>
+        <button type="button" onclick="filterCatalogCategory('Çizgi Roman')" data-cat="Çizgi Roman" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold border border-white/10 cursor-pointer">Çizgi Roman</button>
+        <button type="button" onclick="filterCatalogCategory('Manga')" data-cat="Manga" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold border border-white/10 cursor-pointer">Manga</button>
+      </div>
+    </div>
+
+    <!-- Filtre & Sıralama Barı -->
+    <div class="bg-night border border-white/10 rounded-2xl p-4 mb-8 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <input type="text" id="catalogSearchInput" oninput="renderCatalogBooks()" placeholder="Eser veya yazar filtrele..." class="px-3.5 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-cream placeholder-silver/60 focus:outline-none focus:border-gold/50 w-56">
+        <select id="catalogGenreFilter" onchange="renderCatalogBooks()" class="px-3.5 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-cream focus:outline-none focus:border-gold/50">
+          <option value="Tümü">Tüm Türler</option>
+          <option value="Bilim Kurgu">Bilim Kurgu</option>
+          <option value="Fantastik">Fantastik</option>
+          <option value="Karanlık Fantastik">Karanlık Fantastik</option>
+          <option value="Korku">Korku</option>
+          <option value="Tarihi / Aksiyon">Tarihi / Aksiyon</option>
+          <option value="Distopya">Distopya</option>
+          <option value="Klasik">Klasik</option>
+          <option value="Süper Kahraman / Suç">Süper Kahraman / Suç</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="catalogCountLabel" class="text-xs text-silver">0 eser</span>
+        <select id="catalogSortFilter" onchange="renderCatalogBooks()" class="px-3.5 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-cream focus:outline-none focus:border-gold/50">
+          <option value="default">Önerilen Sıralama</option>
+          <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+          <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+          <option value="rating-desc">En Yüksek Puan</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="catalogBooksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- JS ile doldurulacak -->
+    </div>
+  </div>
+
+  <!-- =========================================================
+       3. TAM SAYFA ÜRÜN DETAY GÖRÜNÜMÜ (view-detail)
+       ========================================================= -->
+  <div id="view-detail" class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <!-- Dinamik tam sayfa kitap detayı ve okur değerlendirmeleri buraya render edilecek -->
+  </div>
+
+  <!-- =========================================================
+       4. TAM SAYFA SEPET & SATIN ALMA GÖRÜNÜMÜ (view-cart)
+       ========================================================= -->
+  <div id="view-cart" class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <!-- Üst Başlık ve Adım Çubuğu -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10 mb-8">
+      <div>
+        <button type="button" onclick="switchView('home')" class="text-xs text-silver hover:text-gold flex items-center gap-1.5 mb-2 cursor-pointer">
+          <span>←</span> Alışverişe Devam Et
+        </button>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-cream">Sepetim & Satın Alma</h1>
+      </div>
+
+      <!-- Adım Göstergesi -->
+      <div class="flex items-center gap-2 sm:gap-3 text-xs font-semibold">
+        <button type="button" onclick="showCartStep('items')" id="stepTabItems" class="px-3.5 py-2 rounded-full bg-gold text-obsidian cursor-pointer">1. Sepet Özeti</button>
+        <span class="text-silver/40">→</span>
+        <button type="button" onclick="goToCheckoutStep()" id="stepTabCheckout" class="px-3.5 py-2 rounded-full bg-night border border-white/10 text-silver cursor-pointer">2. Teslimat & Ödeme</button>
+        <span class="text-silver/40">→</span>
+        <span id="stepTabSuccess" class="px-3.5 py-2 rounded-full bg-night border border-white/10 text-silver/50">3. Onay</span>
+      </div>
+    </div>
+
+    <!-- 2 Sütunlu Ana Sepet & Ödeme Düzeni -->
+    <div id="cartMainLayout" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Sol Kolon (8 birim): Sepet Ürünleri veya Teslimat Formu -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- Adım 1: Sepet Ürünleri -->
+        <div id="cartItemsStep" class="space-y-4">
+          <!-- JS ile doldurulacak -->
+        </div>
+
+        <!-- Adım 2: Teslimat ve Ödeme Formu -->
+        <div id="cartCheckoutStep" class="hidden bg-night border border-white/10 rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+            <h2 class="font-serif text-2xl font-bold text-cream">Teslimat ve Ödeme Bilgileri</h2>
+            <button type="button" onclick="showCartStep('items')" class="text-xs text-gold hover:underline cursor-pointer">← Sepete Dön</button>
+          </div>
+
+          <form id="checkoutForm" onsubmit="completeOrder(event)" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-silver mb-1.5">Adınız ve Soyadınız *</label>
+                <input type="text" id="custName" required placeholder="Örn: Ahmet Yılmaz" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-xs sm:text-sm text-cream focus:outline-none focus:border-gold/50">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-silver mb-1.5">E-posta Adresi *</label>
+                <input type="email" id="custEmail" required placeholder="ornek@mail.com" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-xs sm:text-sm text-cream focus:outline-none focus:border-gold/50">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-silver mb-1.5">Telefon Numarası *</label>
+                <input type="tel" id="custPhone" required placeholder="05XX XXX XX XX" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-xs sm:text-sm text-cream focus:outline-none focus:border-gold/50">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-silver mb-1.5">Teslimat Şehri *</label>
+                <select id="custCity" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-xs sm:text-sm text-cream focus:outline-none focus:border-gold/50">
+                  <option value="İstanbul">İstanbul</option>
+                  <option value="Ankara">Ankara</option>
+                  <option value="İzmir">İzmir</option>
+                  <option value="Konya">Konya</option>
+                  <option value="Bursa">Bursa</option>
+                  <option value="Antalya">Antalya</option>
+                  <option value="Diğer">Diğer</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-silver mb-1.5">Açık Teslimat Adresi *</label>
+              <textarea id="custAddress" rows="3" required placeholder="Mahalle, sokak, bina ve daire numaranızı yazınız..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-xs sm:text-sm text-cream focus:outline-none focus:border-gold/50"></textarea>
+            </div>
+
+            <!-- Ödeme Yöntemi -->
+            <div>
+              <label class="block text-xs font-semibold text-silver mb-2">Ödeme Yöntemi</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-center gap-3 p-3.5 rounded-xl bg-obsidian border border-white/10 cursor-pointer hover:border-gold/40">
+                  <input type="radio" name="paymentMethod" value="Kredi / Banka Kartı" checked class="accent-amber-400">
+                  <div>
+                    <span class="text-xs font-bold text-cream block">Kredi / Banka Kartı</span>
+                    <span class="text-[11px] text-silver">3D Secure ile anında onay</span>
+                  </div>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 rounded-xl bg-obsidian border border-white/10 cursor-pointer hover:border-gold/40">
+                  <input type="radio" name="paymentMethod" value="Kapıda Ödeme" class="accent-amber-400">
+                  <div>
+                    <span class="text-xs font-bold text-cream block">Kapıda Ödeme</span>
+                    <span class="text-[11px] text-silver">Teslimat anında nakit veya kart</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Hediye Paketi Seçeneği -->
+            <div class="p-4 rounded-2xl bg-obsidian/80 border border-white/10 space-y-3">
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="giftWrap" onchange="toggleGiftNoteBox(this.checked)" class="accent-amber-400 w-4 h-4">
+                <span class="text-xs font-semibold text-cream">Ücretsiz Mühürlü Lunarch Hediye Paketi istiyorum</span>
+              </label>
+              <div id="giftNoteContainer" class="hidden">
+                <input type="text" id="giftNoteInput" maxlength="140" placeholder="Hediye kartına yazılacak özel notunuz (En fazla 140 karakter)..." class="w-full px-3.5 py-2.5 rounded-xl bg-night border border-white/10 text-xs text-cream focus:outline-none focus:border-gold/50">
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-4 rounded-full bg-gold hover:bg-goldHover text-obsidian font-extrabold text-sm transition-colors shadow-lg shadow-gold/10 cursor-pointer">
+              Siparişi Onayla ve Tamamla
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Sağ Kolon (4 birim): Sabit Sipariş Özeti & Kupon -->
+      <div id="cartSummarySidebar" class="lg:col-span-4 bg-night border border-white/10 rounded-3xl p-6 space-y-5 sticky top-24">
+        <h3 class="font-serif text-xl font-bold text-cream">Sipariş Özeti</h3>
+
+        <!-- Ücretsiz Kargo İlerleme Çubuğu -->
+        <div class="p-3.5 rounded-2xl bg-obsidian border border-white/5 space-y-2">
+          <p id="freeShippingText" class="text-xs text-silver">500 TL üzeri siparişlerde kargo ücretsiz!</p>
+          <div class="w-full h-2 rounded-full bg-night overflow-hidden">
+            <div id="freeShippingBar" class="h-full bg-gold transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Kupon Kodu -->
+        <div class="space-y-2">
+          <label class="text-[11px] font-semibold text-silver block">İndirim Kuponu (LUNARCH10 / EVREN20)</label>
+          <div class="flex gap-2">
+            <input type="text" id="couponCodeInput" placeholder="Kupon kodu..." class="flex-1 px-3.5 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-cream uppercase focus:outline-none focus:border-gold/50">
+            <button type="button" onclick="applyCouponCode()" class="px-4 py-2 rounded-xl bg-twilight hover:bg-nebula border border-white/10 text-xs font-bold text-gold cursor-pointer">Uygula</button>
+          </div>
+          <div id="appliedCouponBadge" class="hidden flex items-center justify-between px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-400">
+            <span id="appliedCouponText"></span>
+            <button type="button" onclick="removeCouponCode()" class="hover:text-white font-bold cursor-pointer">✕</button>
+          </div>
+        </div>
+
+        <!-- Fiyat Dökümü -->
+        <div class="space-y-2.5 pt-3 border-t border-white/10 text-xs">
+          <div class="flex justify-between text-silver">
+            <span>Ara Toplam</span>
+            <span id="cartSubtotal" class="text-cream font-semibold">0 TL</span>
+          </div>
+          <div id="cartDiscountRow" class="hidden flex justify-between text-emerald-400">
+            <span>Kupon İndirimi</span>
+            <span id="cartDiscount" class="font-semibold">-0 TL</span>
+          </div>
+          <div class="flex justify-between text-silver">
+            <span>Kargo Ücreti</span>
+            <span id="cartShipping" class="text-cream font-semibold">0 TL</span>
+          </div>
+          <div class="flex justify-between items-baseline pt-3 border-t border-white/10">
+            <span class="text-sm font-bold text-cream">Genel Toplam</span>
+            <span id="cartTotal" class="font-serif text-2xl font-bold text-gold">0 TL</span>
+          </div>
+        </div>
+
+        <button type="button" id="proceedCheckoutBtn" onclick="goToCheckoutStep()" class="w-full py-3.5 rounded-full bg-gold hover:bg-goldHover disabled:opacity-40 disabled:cursor-not-allowed text-obsidian font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+          Satın Alma Adımına Geç →
+        </button>
+      </div>
+    </div>
+
+    <!-- Adım 3: Sipariş Onay Ekranı -->
+    <div id="cartSuccessStep" class="hidden max-w-xl mx-auto bg-night border border-white/10 rounded-3xl p-8 sm:p-10 text-center space-y-5">
+      <div class="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto">
+        <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+      </div>
+      <h2 class="font-serif text-3xl font-bold text-cream">Siparişiniz Alındı!</h2>
+      <p class="text-xs sm:text-sm text-silver leading-relaxed">
+        Lunarch evreninden seçtiğiniz eserler özenle hazırlanmaya başlandı. Sipariş durumunuzu aşağıdaki takip koduyla sorgulayabilirsiniz.
+      </p>
+      <div class="p-4 rounded-2xl bg-obsidian border border-gold/30 inline-block">
+        <span class="text-[10px] uppercase tracking-widest text-silver block">SİPARİŞ TAKİP KODU</span>
+        <span id="orderTrackingCode" class="font-mono text-xl font-bold text-gold tracking-wider">LNR-000000</span>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <button type="button" onclick="openOrderTrackingModal(document.getElementById('orderTrackingCode').textContent)" class="px-5 py-3 rounded-full bg-twilight border border-white/10 text-xs font-semibold text-cream hover:border-gold/40 cursor-pointer">
+          Kargomu Takip Et
+        </button>
+        <button type="button" onclick="goToAccountAfterOrder()" class="px-5 py-3 rounded-full bg-obsidian border border-gold/40 text-xs font-semibold text-gold hover:bg-twilight cursor-pointer">
+          Siparişlerime Git
+        </button>
+        <button type="button" onclick="resetCartAfterOrder()" class="px-6 py-3 rounded-full bg-gold hover:bg-goldHover text-obsidian font-bold text-xs cursor-pointer">
+          Ana Sayfaya Dön
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       4.5. KULLANICI HESABI & SİPARİŞLERİM GÖRÜNÜMÜ (view-account)
+       ========================================================= -->
+  <div id="view-account" class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10 mb-8">
+      <div>
+        <span class="text-[10px] font-bold tracking-[0.2em] text-gold uppercase block mb-1">ÜYE HESABI & SİPARİŞ YÖNETİMİ</span>
+        <h1 id="accountWelcomeTitle" class="font-serif text-3xl sm:text-4xl font-bold text-cream">Hesabım</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button type="button" onclick="openWishlistModal()" class="px-4 py-2 rounded-full bg-night hover:bg-twilight border border-white/10 text-xs font-semibold text-cream cursor-pointer">
+          Favorilerim
+        </button>
+        <button type="button" onclick="openAuthModal('admin')" class="px-4 py-2 rounded-full bg-night hover:bg-twilight border border-white/10 text-xs font-semibold text-gold cursor-pointer">
+          Admin Girişi
+        </button>
+        <button type="button" onclick="logoutUser()" class="px-4 py-2 rounded-full bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-xs font-semibold text-red-400 cursor-pointer">
+          Çıkış Yap
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Sol Kolon: Üye Bilgileri ve Teslimat Adresi Güncelleme -->
+      <div class="lg:col-span-4 bg-night border border-white/10 rounded-3xl p-6 space-y-5">
+        <div class="flex items-center gap-3 pb-4 border-b border-white/10">
+          <div class="w-12 h-12 rounded-2xl bg-nebula border border-gold/30 flex items-center justify-center font-serif text-xl font-bold text-gold" id="accountAvatarInitial">L</div>
+          <div class="min-w-0">
+            <h2 id="accountSidebarName" class="font-serif text-lg font-bold text-cream truncate">Lunarch Okuru</h2>
+            <p id="accountSidebarEmail" class="text-xs text-silver truncate">okur@lunarch.com</p>
+          </div>
+        </div>
+
+        <form onsubmit="saveUserProfile(event)" class="space-y-3.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-gold">Kişisel & Teslimat Bilgilerim</h3>
+          <div>
+            <label class="text-[11px] font-semibold text-silver block mb-1">Ad Soyad *</label>
+            <input type="text" id="accName" required class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-xs text-cream focus:outline-none focus:border-gold/50">
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-silver block mb-1">E-posta Adresi</label>
+            <input type="email" id="accEmail" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/60 border border-white/5 text-xs text-silver cursor-not-allowed">
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[11px] font-semibold text-silver block mb-1">Telefon</label>
+              <input type="tel" id="accPhone" placeholder="05XX XXX XX XX" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-xs text-cream focus:outline-none focus:border-gold/50">
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-silver block mb-1">Şehir</label>
+              <select id="accCity" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-xs text-cream focus:outline-none focus:border-gold/50">
+                <option value="İstanbul">İstanbul</option>
+                <option value="Ankara">Ankara</option>
+                <option value="İzmir">İzmir</option>
+                <option value="Konya">Konya</option>
+                <option value="Bursa">Bursa</option>
+                <option value="Antalya">Antalya</option>
+                <option value="Diğer">Diğer</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-silver block mb-1">Kayıtlı Teslimat Adresi</label>
+            <textarea id="accAddress" rows="3" placeholder="Varsayılan teslimat adresiniz..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-xs text-cream focus:outline-none focus:border-gold/50"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-gold hover:bg-goldHover text-obsidian font-bold text-xs transition-colors cursor-pointer">
+            Bilgilerimi Kaydet
+          </button>
+        </form>
+      </div>
+
+      <!-- Sağ Kolon: Sipariş Geçmişi ve Canlı Durum Takibi -->
+      <div class="lg:col-span-8 space-y-5">
+        <div class="bg-night border border-white/10 rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-cream">Siparişlerim (<span id="accountOrdersCount">0</span>)</h2>
+            <p class="text-xs text-silver mt-0.5">Verdiğiniz siparişlerin kargo aşamalarını ve teslimat detaylarını buradan takip edebilirsiniz.</p>
+          </div>
+          <button type="button" onclick="openOrderTrackingModal()" class="px-4 py-2.5 rounded-full bg-twilight hover:bg-nebula border border-white/10 text-xs font-semibold text-gold whitespace-nowrap cursor-pointer">
+            Takip Kodu ile Sorgula
+          </button>
+        </div>
+
+        <div id="accountOrdersList" class="space-y-4">
+          <!-- JS ile kullanıcının siparişleri buraya listelenecek -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       5. RASTGELE KİTAP SEÇİMİ GÖRÜNÜMÜ (view-random)
+       ========================================================= -->
+  <div id="view-random" class="view-section hidden hero-radial py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="text-[11px] font-bold tracking-[0.22em] text-gold uppercase block mb-2">RASTGELE KİTAP</span>
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-cream">Evren seni seçsin.</h1>
+        <p class="text-xs sm:text-sm text-silver mt-2 max-w-md">Ne okuyacağına karar veremedin mi? Birkaç tercih belirle, gerisini aya bırak.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Sol: Tercih Kartı -->
+        <div class="lg:col-span-7 bg-night/90 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6">
+          <!-- 1. Kategori -->
+          <div>
+            <label class="text-xs font-bold text-cream block mb-2.5">Ne okumak istiyorsun?</label>
+            <div class="flex flex-wrap gap-2" id="rndCatGroup">
+              <button type="button" onclick="selectSinglePill('rndCatGroup', this, 'Kitap')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-gold text-obsidian border border-gold cursor-pointer">✓ Kitap</button>
+              <button type="button" onclick="selectSinglePill('rndCatGroup', this, 'Çizgi Roman')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-cream border border-white/10 cursor-pointer">Çizgi Roman</button>
+              <button type="button" onclick="selectSinglePill('rndCatGroup', this, 'Manga')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-cream border border-white/10 cursor-pointer">Manga</button>
+              <button type="button" onclick="selectSinglePill('rndCatGroup', this, 'Fark etmez')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-cream border border-white/10 cursor-pointer">Fark etmez</button>
+            </div>
+          </div>
+
+          <!-- 2. Tür -->
+          <div>
+            <label class="text-xs font-bold text-cream block mb-2.5">Hangi türden? <span class="text-silver font-normal">(birden fazla seçebilirsin)</span></label>
+            <div class="flex flex-wrap gap-2" id="rndGenreGroup">
+              <button type="button" onclick="toggleMultiPill(this, 'Fantastik')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-gold text-obsidian border border-gold cursor-pointer">✓ Fantastik</button>
+              <button type="button" onclick="toggleMultiPill(this, 'Bilim Kurgu')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-gold text-obsidian border border-gold cursor-pointer">✓ Bilim Kurgu</button>
+              <button type="button" onclick="toggleMultiPill(this, 'Korku')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-cream border border-white/10 cursor-pointer">Korku</button>
+              <button type="button" onclick="toggleMultiPill(this, 'Karanlık Fantastik')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-cream border border-white/10 cursor-pointer">Karanlık Fantastik</button>
+              <button type="button" onclick="toggleMultiPill(this, 'Distopya')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-cream border border-white/10 cursor-pointer">Distopya</button>
+              <button type="button" onclick="toggleMultiPill(this, 'Klasik')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-cream border border-white/10 cursor-pointer">Klasik</button>
+              <button type="button" onclick="toggleMultiPill(this, 'Fark etmez')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-cream border border-white/10 cursor-pointer">Fark etmez</button>
+            </div>
+          </div>
+
+          <!-- 3. Bütçe -->
+          <div>
+            <label class="text-xs font-bold text-cream block mb-2.5">Bütçen?</label>
+            <div class="flex flex-wrap gap-2" id="rndBudgetGroup">
+              <button type="button" onclick="selectSinglePill('rndBudgetGroup', this, '0-200')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-cream border border-white/10 cursor-pointer">0 – 200 TL</button>
+              <button type="button" onclick="selectSinglePill('rndBudgetGroup', this, '200-300')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-gold text-obsidian border border-gold cursor-pointer">✓ 200 – 300 TL</button>
+              <button type="button" onclick="selectSinglePill('rndBudgetGroup', this, '300+')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-cream border border-white/10 cursor-pointer">300 TL ve üzeri</button>
+              <button type="button" onclick="selectSinglePill('rndBudgetGroup', this, 'Fark etmez')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-cream border border-white/10 cursor-pointer">Fark etmez</button>
+            </div>
+          </div>
+
+          <!-- 4. Okuma Uzunluğu -->
+          <div>
+            <label class="text-xs font-bold text-cream block mb-2.5">Okuma uzunluğu?</label>
+            <div class="flex flex-wrap gap-2" id="rndLengthGroup">
+              <button type="button" onclick="selectSinglePill('rndLengthGroup', this, 'Kısa')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-cream border border-white/10 cursor-pointer">Kısa</button>
+              <button type="button" onclick="selectSinglePill('rndLengthGroup', this, 'Orta')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-cream border border-white/10 cursor-pointer">Orta</button>
+              <button type="button" onclick="selectSinglePill('rndLengthGroup', this, 'Uzun')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-cream border border-white/10 cursor-pointer">Uzun</button>
+              <button type="button" onclick="selectSinglePill('rndLengthGroup', this, 'Fark etmez')" class="rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-gold text-obsidian border border-gold cursor-pointer">✓ Fark etmez</button>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/10 flex flex-wrap items-center gap-4">
+            <button type="button" onclick="spinUniverse()" class="px-7 py-3.5 rounded-full bg-gold hover:bg-goldHover text-obsidian font-extrabold text-xs sm:text-sm flex items-center gap-2 transition-all shadow-lg shadow-gold/15 cursor-pointer">
+              <span>☾</span> Evreni Çevir
+            </button>
+            <span class="text-xs text-silver">Seçimine uyan eserlerin arasından biri çıkacak.</span>
+          </div>
+        </div>
+
+        <!-- Sağ: Tarot Destesi ve Çıkan Sonuç Kartı -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center min-h-[360px]">
+          <div id="tarotDeckArea" class="relative w-72 h-80 flex items-center justify-center select-none">
+            <!-- Arka Sol Kart -->
+            <div class="tarot-card absolute w-44 h-[256px] rounded-2xl bg-[#18152E] border border-white/10 -rotate-[14deg] -translate-x-12 translate-y-3 shadow-2xl flex items-center justify-center">
+              <div class="w-10 h-10 rounded-full border border-white/10 bg-white/5"></div>
+            </div>
+            <!-- Orta Kart -->
+            <div class="tarot-card absolute w-44 h-[256px] rounded-2xl bg-[#211B42] border border-white/15 -rotate-[6deg] -translate-x-5 translate-y-1 shadow-2xl flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full border border-white/15 bg-white/5"></div>
+            </div>
+            <!-- Ön Ana Lunarch Tarot Kartı -->
+            <div onclick="spinUniverse()" title="Evreni Çevir" class="tarot-card cursor-pointer relative w-48 h-[276px] rounded-2xl bg-gradient-to-b from-[#332169] via-[#24184E] to-[#171133] border-2 border-gold/80 shadow-[0_20px_50px_rgba(0,0,0,0.65)] flex items-center justify-center translate-x-4 -translate-y-2 hover:scale-105 hover:-rotate-2 transition-all duration-300">
+              <svg width="76" height="76" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 22 84 L 22 45 A 28 28 0 0 1 78 45 L 78 84" fill="none" stroke="#EFECE6" stroke-width="6.5" stroke-linecap="round"/>
+                <path d="M 62 25 A 13 13 0 1 0 71 46 A 11 11 0 1 1 62 25 Z" fill="#EFECE6"/>
+                <line x1="30" y1="56" x2="70" y2="56" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 47 65 L 55 65 M 45 70 L 53 70 M 44 75 L 50 75" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Çıkan Kitap Sonucu -->
+          <div id="randomResultCard" class="hidden w-full max-w-sm bg-night border border-gold/40 rounded-3xl p-6 shadow-2xl space-y-4">
+            <!-- JS ile doldurulacak -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       6. BLOG & OKUR SOHBETLERİ GÖRÜNÜMÜ (view-community)
+       ========================================================= -->
+  <div id="view-community" class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/10 mb-8">
+      <div>
+        <span class="text-[10px] font-bold tracking-[0.2em] text-gold uppercase block mb-1">TOPLULUK & BLOG</span>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-cream">Evren Sohbetleri</h1>
+        <p class="text-xs sm:text-sm text-silver mt-1">Kitap, çizgi roman ve mangalar üzerine incelemeler paylaş, teorileri tartış.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="filterCommunityTag('Tümü')" class="comm-tag-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gold text-obsidian cursor-pointer">Tümü</button>
+        <button type="button" onclick="filterCommunityTag('Tartışma')" class="comm-tag-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-night border border-white/10 text-silver cursor-pointer">Tartışma</button>
+        <button type="button" onclick="filterCommunityTag('İnceleme')" class="comm-tag-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-night border border-white/10 text-silver cursor-pointer">İnceleme</button>
+        <button type="button" onclick="filterCommunityTag('Teori')" class="comm-tag-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-night border border-white/10 text-silver cursor-pointer">Teori</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Sol: Yeni Tartışma / Yazı Başlat Formu -->
+      <div class="lg:col-span-4 bg-night border border-white/10 rounded-3xl p-6 space-y-4 sticky top-24">
+        <h2 class="font-serif text-xl font-bold text-cream">Yeni Sohbet Başlat</h2>
+        <form onsubmit="submitCommunityPost(event)" class="space-y-3.5">
+          <div>
+            <label class="text-[11px] font-semibold text-silver block mb-1">Başlık *</label>
+            <input type="text" id="postTitle" required placeholder="Örn: Dune evreninde baharatın önemi..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-xs text-cream focus:outline-none focus:border-gold/50">
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[11px] font-semibold text-silver block mb-1">Konu Etiketi</label>
+              <select id="postTag" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-xs text-cream focus:outline-none">
+                <option value="Tartışma">Tartışma</option>
+                <option value="İnceleme">İnceleme</option>
+                <option value="Teori">Teori</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-silver block mb-1">İlgili Eser</label>
+              <select id="postBookSelect" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-xs text-cream focus:outline-none">
+                <!-- JS ile doldurulacak -->
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-silver block mb-1">Düşüncelerin *</label>
+            <textarea id="postContent" rows="4" required placeholder="Okurlarla paylaşmak istediğin yorum veya incelemeyi yaz..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-xs text-cream focus:outline-none focus:border-gold/50"></textarea>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-silver cursor-pointer">
+            <input type="checkbox" id="postSpoiler" class="accent-amber-400">
+            <span>Bu gönderi spoiler içeriyor</span>
+          </label>
+          <button type="submit" class="w-full py-3 rounded-full bg-gold hover:bg-goldHover text-obsidian font-bold text-xs transition-colors cursor-pointer">
+            Sohbete Gönder
+          </button>
+        </form>
+      </div>
+
+      <!-- Sağ: Tartışma Akışı -->
+      <div id="communityFeed" class="lg:col-span-8 space-y-5">
+        <!-- JS ile doldurulacak -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       7. YÖNETİCİ (ADMIN) PANELİ GÖRÜNÜMÜ (view-admin)
+       ========================================================= -->
+  <div id="view-admin" class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10 mb-8">
+      <div>
+        <span class="text-[10px] font-bold tracking-[0.2em] text-gold uppercase block mb-1">YÖNETİM MERKEZİ</span>
+        <h1 class="font-serif text-3xl font-bold text-cream">Lunarch Admin Paneli</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button type="button" onclick="resetDemoData()" class="px-4 py-2 rounded-full bg-night hover:bg-twilight border border-white/10 text-xs font-semibold text-silver hover:text-cream cursor-pointer">
+          Varsayılan Verilere Dön
+        </button>
+        <button type="button" onclick="logoutAdmin()" class="px-4 py-2 rounded-full bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-xs font-semibold text-red-400 cursor-pointer">
+          Yönetici Çıkışı
+        </button>
+      </div>
+    </div>
+
+    <!-- İstatistik Kartları (4 Eşit Kutu) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div class="bg-night border border-white/10 rounded-2xl p-5">
+        <span class="text-xs text-silver block">Toplam Ciro</span>
+        <span id="statRevenue" class="font-serif text-2xl font-bold text-gold mt-1 block">0 TL</span>
+      </div>
+      <div class="bg-night border border-white/10 rounded-2xl p-5">
+        <span class="text-xs text-silver block">Toplam Sipariş</span>
+        <span id="statOrders" class="font-serif text-2xl font-bold text-cream mt-1 block">0</span>
+      </div>
+      <div class="bg-night border border-white/10 rounded-2xl p-5">
+        <span class="text-xs text-silver block">Katalogdaki Eser</span>
+        <span id="statBooks" class="font-serif text-2xl font-bold text-cream mt-1 block">0</span>
+      </div>
+      <div class="bg-night border border-white/10 rounded-2xl p-5">
+        <span class="text-xs text-silver block">Düşük Stok Uyarısı (&lt;5)</span>
+        <span id="statLowStock" class="font-serif text-2xl font-bold text-amber-400 mt-1 block">0</span>
+      </div>
+    </div>
+
+    <!-- Admin Sekmeleri -->
+    <div class="flex flex-wrap gap-2 mb-6">
+      <button type="button" onclick="switchAdminTab('books')" id="adminTabBooks" class="px-5 py-2.5 rounded-full bg-gold text-obsidian font-bold text-xs cursor-pointer">Eser & Stok Yönetimi</button>
+      <button type="button" onclick="switchAdminTab('orders')" id="adminTabOrders" class="px-5 py-2.5 rounded-full bg-night border border-white/10 text-silver font-semibold text-xs cursor-pointer">Müşteri Siparişleri</button>
+      <button type="button" onclick="switchAdminTab('reviews')" id="adminTabReviews" class="px-5 py-2.5 rounded-full bg-night border border-white/10 text-silver font-semibold text-xs cursor-pointer">Okur İncelemeleri</button>
+    </div>
+
+    <!-- Sekme 1: Eser Ekleme & Stok Tablosu -->
+    <div id="adminBooksSection" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Sol: Yeni Eser Ekle / Düzenle Formu -->
+      <div class="lg:col-span-4 bg-night border border-white/10 rounded-3xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 id="adminFormTitle" class="font-serif text-xl font-bold text-cream">Yeni Eser Ekle</h2>
+          <button type="button" id="cancelEditBookBtn" onclick="resetAdminBookForm()" class="hidden text-xs text-gold hover:underline cursor-pointer">Vazgeç</button>
+        </div>
+        <form id="adminBookForm" onsubmit="saveAdminBook(event)" class="space-y-3">
+          <input type="hidden" id="editBookId">
+          <div>
+            <label class="text-[11px] font-semibold text-silver block mb-1">Eser Adı *</label>
+            <input type="text" id="admTitle" required placeholder="Örn: Akira Cilt 1" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-xs text-cream">
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-silver block mb-1">Yazar / Çizer *</label>
+            <input type="text" id="admAuthor" required placeholder="Örn: Katsuhiro Otomo" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-xs text-cream">
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[11px] font-semibold text-silver block mb-1">Kategori</label>
+              <select id="admCategory" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-xs text-cream">
+                <option value="Kitap">Kitap</option>
+                <option value="Çizgi Roman">Çizgi Roman</option>
+                <option value="Manga">Manga</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-silver block mb-1">Tür</label>
+              <input type="text" id="admGenre" required placeholder="Bilim Kurgu" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-xs text-cream">
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[11px] font-semibold text-silver block mb-1">Fiyat (TL) *</label>
+              <input type="number" id="admPrice" required min="1" placeholder="250" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-xs text-cream">
+            </div>
+            <div>
+              <label class="text-[11px] font-semibold text-silver block mb-1">Stok Adedi *</label>
+              <input type="number" id="admStock" required min="0" placeholder="15" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-xs text-cream">
+            </div>
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-silver block mb-1">Kapak Görseli URL</label>
+            <input type="url" id="admCoverUrl" oninput="previewAdminCoverUrl(this.value)" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-xs text-cream">
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-silver block mb-1">veya Cihazdan Görsel Yükle</label>
+            <input type="file" id="admCoverFile" accept="image/*" onchange="handleAdminFileUpload(event)" class="w-full text-[11px] text-silver file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-twilight file:text-gold hover:file:bg-nebula">
+          </div>
+          <div id="admCoverPreviewBox" class="hidden flex items-center gap-3 p-2.5 rounded-xl bg-obsidian border border-white/10">
+            <img id="admCoverPreviewImg" src="" alt="Önizleme" class="w-10 h-14 rounded object-cover">
+            <span class="text-[11px] text-silver">Kapak önizlemesi hazır</span>
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-silver block mb-1">Açıklama</label>
+            <textarea id="admDesc" rows="2" placeholder="Eser hakkında kısa tanıtım..." class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-cream"></textarea>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-silver cursor-pointer">
+            <input type="checkbox" id="admFeatured" class="accent-amber-400">
+            <span>Ana sayfada "Öne Çıkanlar" vitrininde göster</span>
+          </label>
+          <button type="submit" id="adminSubmitBookBtn" class="w-full py-3 rounded-full bg-gold hover:bg-goldHover text-obsidian font-bold text-xs transition-colors cursor-pointer">
+            Eseri Kataloğa Kaydet
+          </button>
+        </form>
+      </div>
+
+      <!-- Sağ: Eserler Tablosu -->
+      <div class="lg:col-span-8 bg-night border border-white/10 rounded-3xl p-6 overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[600px]">
+          <thead>
+          <tr class="border-b border-white/10 text-[11px] uppercase tracking-wider text-silver">
+            <th class="py-3 px-2">Eser</th>
+            <th class="py-3 px-2">Kategori</th>
+            <th class="py-3 px-2">Fiyat</th>
+            <th class="py-3 px-2">Stok</th>
+            <th class="py-3 px-2 text-right">İşlemler</th>
+          </tr>
+          </thead>
+          <tbody id="adminBooksTableBody" class="divide-y divide-white/5 text-xs">
+          <!-- JS ile doldurulacak -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Sekme 2: Müşteri Siparişleri -->
+    <div id="adminOrdersSection" class="hidden bg-night border border-white/10 rounded-3xl p-6 overflow-x-auto">
+      <table class="w-full text-left border-collapse min-w-[680px]">
+        <thead>
+        <tr class="border-b border-white/10 text-[11px] uppercase tracking-wider text-silver">
+          <th class="py-3 px-2">Takip Kodu & Tarih</th>
+          <th class="py-3 px-2">Müşteri</th>
+          <th class="py-3 px-2">Ürünler</th>
+          <th class="py-3 px-2">Tutar</th>
+          <th class="py-3 px-2">Durum</th>
+        </tr>
+        </thead>
+        <tbody id="adminOrdersTableBody" class="divide-y divide-white/5 text-xs">
+        <!-- JS ile doldurulacak -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Sekme 3: Okur İncelemeleri Moderasyonu -->
+    <div id="adminReviewsSection" class="hidden bg-night border border-white/10 rounded-3xl p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h3 class="font-serif text-xl font-bold text-cream">Kitap Sayfası Okur Yorumları</h3>
+        <input type="text" id="adminReviewSearch" oninput="renderAdminReviews()" placeholder="Kitap, okur veya yorum ara..." class="px-3.5 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-cream w-full sm:w-64">
+      </div>
+      <div id="adminReviewsList" class="space-y-3">
+        <!-- JS ile doldurulacak -->
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="border-t border-white/5 bg-obsidian py-12 mt-auto">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 text-xs">
+    <div class="space-y-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-night border border-white/10 flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 22 84 L 22 45 A 28 28 0 0 1 78 45 L 78 84" fill="none" stroke="#EFECE6" stroke-width="7" stroke-linecap="round"/>
+            <path d="M 62 25 A 13 13 0 1 0 71 46 A 11 11 0 1 1 62 25 Z" fill="#EFECE6"/>
+          </svg>
+        </div>
+        <span class="font-serif text-lg font-bold text-cream">Lunarch</span>
+      </div>
+      <p class="text-silver leading-relaxed">Kendi evrenini seç. Kitap, çizgi roman ve manga tutkunları için seçilmiş edisyonlar.</p>
+    </div>
+
+    <div>
+      <h4 class="text-[11px] font-bold tracking-widest text-gold uppercase mb-3">KEŞFET</h4>
+      <ul class="space-y-2 text-silver">
+        <li><button type="button" onclick="openCatalog('Kitap')" class="hover:text-cream cursor-pointer">Kitap</button></li>
+        <li><button type="button" onclick="openCatalog('Çizgi Roman')" class="hover:text-cream cursor-pointer">Çizgi Roman</button></li>
+        <li><button type="button" onclick="openCatalog('Manga')" class="hover:text-cream cursor-pointer">Manga</button></li>
+        <li><button type="button" onclick="switchView('random')" class="hover:text-cream cursor-pointer">Rastgele Seç</button></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-[11px] font-bold tracking-widest text-gold uppercase mb-3">MÜŞTERİ HİZMETLERİ</h4>
+      <ul class="space-y-2 text-silver">
+        <li><button type="button" onclick="openOrderTrackingModal()" class="hover:text-cream cursor-pointer">Sipariş & Kargo Takibi</button></li>
+        <li><button type="button" onclick="openCartPage('items')" class="hover:text-cream cursor-pointer">Sepetim</button></li>
+        <li><button type="button" onclick="switchView('community')" class="hover:text-cream cursor-pointer">Blog & Sohbet</button></li>
+        <li><button type="button" onclick="openAdminDirect()" class="hover:text-gold cursor-pointer">Yönetici Girişi</button></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-[11px] font-bold tracking-widest text-gold uppercase mb-3">İLETİŞİM</h4>
+      <ul class="space-y-2 text-silver">
+        <li>destek@lunarch.com</li>
+        <li>Instagram: @lunarch.evreni</li>
+        <li>Hafta içi 09:00 – 18:00</li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 mt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-silver/70">
+    <span>© 2026 Lunarch · Kendi evrenini seç. Tüm hakları saklıdır.</span>
+    <span>Güvenli Ödeme · Bandrollü Orijinal Eserler</span>
+  </div>
+</footer>
+
+<!-- ==================== MODALLAR (Giriş/Üye/Admin, Favoriler, Sipariş Takip) ==================== -->
+
+<!-- 1. Giriş Yap / Üye Ol / Yönetici Girişi Modalı -->
+<div id="authModal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-night border border-white/15 rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl space-y-5">
+    <button type="button" onclick="closeAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-obsidian text-silver hover:text-cream flex items-center justify-center cursor-pointer">✕</button>
+
+    <!-- Üye / Yönetici Giriş Sekmeleri -->
+    <div id="authModalTabs" class="flex gap-2 p-1 rounded-full bg-obsidian border border-white/10">
+      <button type="button" onclick="switchAuthTab('login')" id="tabBtnLogin" class="flex-1 py-2 rounded-full text-xs font-bold bg-gold text-obsidian cursor-pointer">Giriş Yap</button>
+      <button type="button" onclick="switchAuthTab('register')" id="tabBtnRegister" class="flex-1 py-2 rounded-full text-xs font-semibold text-silver cursor-pointer">Üye Ol</button>
+      <button type="button" onclick="switchAuthTab('admin')" id="tabBtnAdmin" class="flex-1 py-2 rounded-full text-xs font-semibold text-silver cursor-pointer">Yönetici</button>
+    </div>
+
+    <!-- Üye Giriş Formu -->
+    <form id="userLoginForm" onsubmit="submitUserLogin(event)" class="space-y-4">
+      <div>
+        <h3 class="font-serif text-2xl font-bold text-cream">Tekrar Hoş Geldin</h3>
+        <p class="text-xs text-silver mt-1">Siparişlerini ve favori evrenlerini yönet.</p>
+      </div>
+      <div>
+        <label class="text-xs text-silver block mb-1">E-posta Adresi</label>
+        <input type="email" id="loginEmail" required placeholder="okur@lunarch.com" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-xs text-cream">
+      </div>
+      <div>
+        <label class="text-xs text-silver block mb-1">Şifre</label>
+        <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-xs text-cream">
+      </div>
+      <button type="submit" class="w-full py-3 rounded-full bg-gold hover:bg-goldHover text-obsidian font-bold text-xs cursor-pointer">Giriş Yap</button>
+    </form>
+
+    <!-- Üye Kayıt Formu -->
+    <form id="userRegisterForm" onsubmit="submitUserRegister(event)" class="hidden space-y-4">
+      <div>
+        <h3 class="font-serif text-2xl font-bold text-cream">Lunarch'a Katıl</h3>
+        <p class="text-xs text-silver mt-1">Ücretsiz hesap oluştur, indirimlerden ve sohbetlerden yararlan.</p>
+      </div>
+      <div>
+        <label class="text-xs text-silver block mb-1">Ad Soyad</label>
+        <input type="text" id="regName" required placeholder="Adınız Soyadınız" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-xs text-cream">
+      </div>
+      <div>
+        <label class="text-xs text-silver block mb-1">E-posta Adresi</label>
+        <input type="email" id="regEmail" required placeholder="ornek@mail.com" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-xs text-cream">
+      </div>
+      <div>
+        <label class="text-xs text-silver block mb-1">Şifre</label>
+        <input type="password" id="regPassword" required minlength="4" placeholder="En az 4 karakter" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-xs text-cream">
+      </div>
+      <button type="submit" class="w-full py-3 rounded-full bg-gold hover:bg-goldHover text-obsidian font-bold text-xs cursor-pointer">Üyeliği Tamamla</button>
+    </form>
+
+    <!-- Yönetici (Admin) Giriş Formu -->
+    <form id="adminLoginForm" onsubmit="submitAdminLogin(event)" class="hidden space-y-4">
+      <div>
+        <span class="text-[10px] font-bold tracking-widest text-gold uppercase">YETKİLİ ERİŞİMİ</span>
+        <h3 class="font-serif text-2xl font-bold text-cream mt-0.5">Admin Paneli Girişi</h3>
+        <p class="text-xs text-silver mt-1">Demo bilgiler: <strong class="text-cream">admin</strong> / <strong class="text-cream">lunarch2026</strong></p>
+      </div>
+      <div>
+        <label class="text-xs text-silver block mb-1">Kullanıcı Adı</label>
+        <input type="text" id="adminUsername" required placeholder="admin" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-xs text-cream">
+      </div>
+      <div>
+        <label class="text-xs text-silver block mb-1">Yönetici Şifresi</label>
+        <input type="password" id="adminPassword" required placeholder="••••••••••" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-xs text-cream">
+      </div>
+      <button type="submit" class="w-full py-3 rounded-full bg-gold hover:bg-goldHover text-obsidian font-bold text-xs cursor-pointer">Panele Giriş Yap</button>
+    </form>
+
+    <!-- Giriş Yapılmış Üye Profil Paneli -->
+    <div id="userProfilePanel" class="hidden space-y-4">
+      <div class="p-4 rounded-2xl bg-obsidian border border-white/10 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] text-gold font-bold uppercase">LUNARCH ÜYESİ</span>
+          <h4 id="profileUserName" class="font-serif text-xl font-bold text-cream"></h4>
+          <p id="profileUserEmail" class="text-xs text-silver"></p>
+        </div>
+        <button type="button" onclick="logoutUser()" class="px-3.5 py-2 rounded-full bg-red-500/15 text-red-400 text-xs font-semibold cursor-pointer">Çıkış Yap</button>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="closeAuthModal(); openWishlistModal()" class="flex-1 py-2.5 rounded-xl bg-obsidian border border-white/10 text-xs font-semibold text-cream hover:border-gold/40 cursor-pointer">Favorilerim</button>
+        <button type="button" onclick="closeAuthModal(); openAuthModal('admin')" class="flex-1 py-2.5 rounded-xl bg-twilight border border-white/10 text-xs font-semibold text-gold cursor-pointer">Admin Girişi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Favorilerim (İstek Listesi) Modalı -->
+<div id="wishlistModal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-night border border-white/15 rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[85vh] flex flex-col">
+    <div class="flex items-center justify-between pb-4 border-b border-white/10">
+      <div>
+        <span class="text-[10px] font-bold tracking-widest text-rose-400 uppercase">İSTEK LİSTEM</span>
+        <h3 class="font-serif text-2xl font-bold text-cream">Favori Evrenlerim</h3>
+      </div>
+      <button type="button" onclick="closeWishlistModal()" class="w-8 h-8 rounded-full bg-obsidian text-silver hover:text-cream flex items-center justify-center cursor-pointer">✕</button>
+    </div>
+    <div id="wishlistItemsContainer" class="py-5 overflow-y-auto custom-scroll space-y-3 flex-1">
+      <!-- JS ile doldurulacak -->
+    </div>
+  </div>
+</div>
+
+<!-- 3. Canlı Sipariş & Kargo Takip Modalı -->
+<div id="orderTrackingModal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-night border border-white/15 rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl space-y-5">
+    <button type="button" onclick="closeOrderTrackingModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-obsidian text-silver hover:text-cream flex items-center justify-center cursor-pointer">✕</button>
+    <div>
+      <span class="text-[10px] font-bold tracking-widest text-gold uppercase">KARGO DURUMU</span>
+      <h3 class="font-serif text-2xl font-bold text-cream mt-0.5">Sipariş Takibi</h3>
+    </div>
+    <form onsubmit="searchOrderTracking(event)" class="flex gap-2">
+      <input type="text" id="trackingSearchInput" placeholder="Örn: LNR-482910" class="flex-1 px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-xs text-cream uppercase">
+      <button type="submit" class="px-5 py-3 rounded-xl bg-gold text-obsidian font-bold text-xs cursor-pointer">Sorgula</button>
+    </form>
+    <div id="trackingResultBox" class="p-4 rounded-2xl bg-obsidian border border-white/10 text-xs text-silver">
+      Takip kodunuzu girerek siparişinizin durumunu anlık görüntüleyebilirsiniz.
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ANA JAVASCRIPT UYGULAMA MOTORU ==================== -->
+<script>
+  // 1. VARSAYILAN KİTAP, ÇİZGİ ROMAN VE MANGA VERİLERİ (Orijinal Kapaklarla)
+  const DEFAULT_BOOKS = [
+    {
+      id: 1,
+      title: "Dune",
+      author: "Frank Herbert",
+      publisher: "İthaki Yayınları",
+      category: "Kitap",
+      genre: "Bilim Kurgu",
+      price: 260,
+      stock: 18,
+      pages: 712,
+      length: "Uzun",
+      theme: "dune",
+      coverImage: "https://covers.openlibrary.org/b/isbn/9780441172719-L.jpg",
+      featured: true,
+      description: "Çöl gezegeni Arrakis'te geçen, siyaset, din, ekoloji ve insan evriminin iç içe geçtiği modern bilim kurgu edebiyatının zirvesi.",
+      reviews: [
+        { id: 101, user: "Kaan Demir", rating: 5, date: "14.11.2026", verified: true, likes: 14, comment: "Bilim kurgunun tartışmasız başyapıtı. Baskı kalitesi ve çevirisi çok başarılı." },
+        { id: 102, user: "Zeynep Aksoy", rating: 5, date: "02.11.2026", verified: true, likes: 8, comment: "Evren kurgusu o kadar derin ki ilk sayfalardan itibaren Arrakis'in kumlarını hissediyorsunuz." }
+      ]
+    },
+    {
+      id: 2,
+      title: "Berserk Cilt 1",
+      author: "Kentaro Miura",
+      publisher: "Athica Books",
+      category: "Manga",
+      genre: "Karanlık Fantastik",
+      price: 190,
+      stock: 12,
+      pages: 224,
+      length: "Kısa",
+      theme: "berserk",
+      coverImage: "https://covers.openlibrary.org/b/isbn/9781593070205-L.jpg",
+      featured: true,
+      description: "Kara Kılıç Ustası Guts'ın lanetli kaderine ve karanlık güçlere karşı verdiği acımasız intikam yolculuğunun başlangıcı.",
+      reviews: [
+        { id: 103, user: "Emre Kaya", rating: 5, date: "19.11.2026", verified: true, likes: 21, comment: "Çizim detayları inanılmaz. Lunarch paketlemesi de köşeleri hiç ezilmeden geldi." }
+      ]
+    },
+    {
+      id: 3,
+      title: "Watchmen",
+      author: "Alan Moore · Dave Gibbons",
+      publisher: "İthaki Yayınları",
+      category: "Çizgi Roman",
+      genre: "Süper Kahraman / Suç",
+      price: 340,
+      stock: 9,
+      pages: 416,
+      length: "Orta",
+      theme: "watchmen",
+      coverImage: "https://covers.openlibrary.org/b/isbn/9781401245252-L.jpg",
+      featured: true,
+      description: "Soğuk Savaş'ın zirvesinde eski maskeli kahramanların gizemli bir cinayetle yeniden yüzleşmesini anlatan kült grafik roman.",
+      reviews: [
+        { id: 104, user: "Mert Özkan", rating: 5, date: "10.11.2026", verified: true, likes: 11, comment: "Çizgi roman tarihini değiştiren eser. Her okunuşta yeni bir detay yakalanıyor." }
+      ]
+    },
+    {
+      id: 4,
+      title: "Vagabond Cilt 1",
+      author: "Takehiko Inoue",
+      publisher: "Marmara Çizgi",
+      category: "Manga",
+      genre: "Tarihi / Aksiyon",
+      price: 210,
+      stock: 14,
+      pages: 256,
+      length: "Kısa",
+      theme: "vagabond",
+      coverImage: "https://covers.openlibrary.org/b/isbn/9781421520544-L.jpg",
+      featured: true,
+      description: "Efsanevi samuray Miyamoto Musashi'nin kılıç ustalığı ve içsel aydınlanma uğruna çıktığı destansı yolculuk.",
+      reviews: [
+        { id: 105, user: "Selin Yıldız", rating: 5, date: "05.11.2026", verified: true, likes: 9, comment: "Fırça darbeleri ve felsefi derinliği büyüleyici." }
+      ]
+    },
+    {
+      id: 5,
+      title: "Sandman Cilt 1: Prelüdler ve Noktürnler",
+      author: "Neil Gaiman",
+      publisher: "İthaki Yayınları",
+      category: "Çizgi Roman",
+      genre: "Fantastik",
+      price: 295,
+      stock: 15,
+      pages: 240,
+      length: "Kısa",
+      theme: "sandman",
+      coverImage: "https://covers.openlibrary.org/b/isbn/9781401225759-L.jpg",
+      featured: false,
+      description: "Rüyaların efendisi Morpheus'un 70 yıllık esaretin ardından rüya alemini yeniden kurma mücadelesi.",
+      reviews: [
+        { id: 106, user: "Deniz Arslan", rating: 5, date: "22.11.2026", verified: true, likes: 17, comment: "Gotik atmosferi ve mitolojik göndermeleriyle benzersiz bir seri." }
+      ]
+    },
+    {
+      id: 6,
+      title: "Suç ve Ceza",
+      author: "Fyodor Dostoyevski",
+      publisher: "İş Bankası Kültür Yayınları",
+      category: "Kitap",
+      genre: "Klasik",
+      price: 145,
+      stock: 25,
+      pages: 688,
+      length: "Uzun",
+      theme: "classic",
+      coverImage: "https://covers.openlibrary.org/b/isbn/9780140449136-L.jpg",
+      featured: false,
+      description: "Raskolnikov'un vicdan, ahlak ve kefaret eksenindeki psikolojik çözülüşünü işleyen dünya edebiyatı klasiği.",
+      reviews: []
+    },
+    {
+      id: 7,
+      title: "Uzumaki",
+      author: "Junji Ito",
+      publisher: "Gerekli Şeyler",
+      category: "Manga",
+      genre: "Korku",
+      price: 380,
+      stock: 4,
+      pages: 648,
+      length: "Uzun",
+      theme: "berserk",
+      coverImage: "https://covers.openlibrary.org/b/isbn/9781421561325-L.jpg",
+      featured: false,
+      description: "Kurouzu-cho kasabasının lanetli spiraller tarafından ele geçirilişini konu alan tek ciltlik korku başyapıtı.",
+      reviews: []
+    },
+    {
+      id: 8,
+      title: "1984",
+      author: "George Orwell",
+      publisher: "Can Yayınları",
+      category: "Kitap",
+      genre: "Distopya",
+      price: 135,
+      stock: 30,
+      pages: 352,
+      length: "Orta",
+      theme: "classic",
+      coverImage: "https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg",
+      featured: false,
+      description: "Büyük Birader'in gözetimi altında düşünce özgürlüğünün yok edildiği karanlık bir gelecek distopyası.",
+      reviews: []
+    },
+    {
+      id: 9,
+      title: "Yüzüklerin Efendisi: Yüzük Kardeşliği",
+      author: "J.R.R. Tolkien",
+      publisher: "Metis Yayınları",
+      category: "Kitap",
+      genre: "Fantastik",
+      price: 310,
+      stock: 11,
+      pages: 496,
+      length: "Orta",
+      theme: "dune",
+      coverImage: "https://covers.openlibrary.org/b/isbn/9780547928210-L.jpg",
+      featured: false,
+      description: "Orta Dünya'nın kaderini belirleyecek Tek Yüzük'ü yok etmek üzere yola çıkan kardeşliğin destanı.",
+      reviews: []
+    },
+    {
+      id: 10,
+      title: "Batman: Öldüren Şaka",
+      author: "Alan Moore · Brian Bolland",
+      publisher: "JBC Yayıncılık",
+      category: "Çizgi Roman",
+      genre: "Süper Kahraman / Suç",
+      price: 185,
+      stock: 7,
+      pages: 64,
+      length: "Kısa",
+      theme: "watchmen",
+      coverImage: "https://covers.openlibrary.org/b/isbn/9781401216672-L.jpg",
+      featured: false,
+      description: "Joker'in köken hikayesini ve Batman ile arasındaki ince delilik çizgisini sorgulayan efsanevi tek cilt.",
+      reviews: []
+    }
+  ];
+
+  const DEFAULT_POSTS = [
+    {
+      id: 1,
+      author: "Kaan Demir",
+      tag: "Tartışma",
+      bookTitle: "Dune",
+      title: "Paul Atreides gerçekten bir kahraman mı yoksa trajik bir figür mü?",
+      content: "Dune'u ikinci kez bitirdiğimde Frank Herbert'in mesih figürlerine yönelik eleştirisini çok daha net gördüm. Sizce Paul'ün aldığı kararlar kaçınılmaz mıydı?",
+      spoiler: false,
+      likes: 18,
+      date: "2 saat önce",
+      comments: [
+        { user: "Zeynep Aksoy", text: "Kesinlikle trajik bir figür; geleceği görmesi onu özgürleştirmek yerine tutsak ediyor." }
+      ]
+    },
+    {
+      id: 2,
+      author: "Emre Kaya",
+      tag: "İnceleme",
+      bookTitle: "Berserk Cilt 1",
+      title: "Kentaro Miura'nın gölge ve mürekkep kullanımı üzerine",
+      content: "İlk ciltten itibaren panellerdeki kasvet ve aksiyon koreografisi sinematografik bir seviyede. Yeni başlayacaklara kesinlikle tavsiye ederim.",
+      spoiler: false,
+      likes: 24,
+      date: "1 gün önce",
+      comments: []
+    }
+  ];
+
+  const VALID_COUPONS = {
+    LUNARCH10: { rate: 0.10, label: "%10 İndirim" },
+    EVREN20: { rate: 0.20, label: "%20 İndirim" }
+  };
+
+  // 2. UYGULAMA DURUMU (STATE)
+  let books = [];
+  let cart = [];
+  let wishlist = [];
+  let orders = [];
+  let communityPosts = [];
+  let users = [];
+  let currentUser = null;
+  let isAdminLoggedIn = false;
+  let activeCoupon = null;
+  let activeCatalogCategory = 'Tümü';
+  let activeCommunityTag = 'Tümü';
+  let currentDetailBookId = null;
+
+  // Rastgele kitap tercihleri
+  let rndPrefs = {
+    category: 'Kitap',
+    genres: ['Fantastik', 'Bilim Kurgu'],
+    budget: '200-300',
+    length: 'Fark etmez'
+  };
+
+  // 3. LOCALSTORAGE YÜKLEME & KAYDETME
+  function loadState() {
+    try {
+      const savedBooks = localStorage.getItem('lunarch_books_v3');
+      books = savedBooks ? JSON.parse(savedBooks) : JSON.parse(JSON.stringify(DEFAULT_BOOKS));
+      cart = JSON.parse(localStorage.getItem('lunarch_cart_v3') || '[]');
+      wishlist = JSON.parse(localStorage.getItem('lunarch_wishlist_v3') || '[]');
+      orders = JSON.parse(localStorage.getItem('lunarch_orders_v3') || '[]');
+      communityPosts = JSON.parse(localStorage.getItem('lunarch_posts_v3') || JSON.stringify(DEFAULT_POSTS));
+      users = JSON.parse(localStorage.getItem('lunarch_users_v3') || '[]');
+      currentUser = JSON.parse(localStorage.getItem('lunarch_current_user_v3') || 'null');
+      isAdminLoggedIn = localStorage.getItem('lunarch_admin_v3') === 'true';
+    } catch (e) {
+      books = JSON.parse(JSON.stringify(DEFAULT_BOOKS));
+      communityPosts = JSON.parse(JSON.stringify(DEFAULT_POSTS));
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem('lunarch_books_v3', JSON.stringify(books));
+      localStorage.setItem('lunarch_cart_v3', JSON.stringify(cart));
+      localStorage.setItem('lunarch_wishlist_v3', JSON.stringify(wishlist));
+      localStorage.setItem('lunarch_orders_v3', JSON.stringify(orders));
+      localStorage.setItem('lunarch_posts_v3', JSON.stringify(communityPosts));
+      localStorage.setItem('lunarch_users_v3', JSON.stringify(users));
+      localStorage.setItem('lunarch_current_user_v3', JSON.stringify(currentUser));
+      localStorage.setItem('lunarch_admin_v3', isAdminLoggedIn ? 'true' : 'false');
+    } catch (e) {
+      console.warn('Depolama uyarısı:', e);
+    }
+  }
+
+  function resetDemoData() {
+    books = JSON.parse(JSON.stringify(DEFAULT_BOOKS));
+    communityPosts = JSON.parse(JSON.stringify(DEFAULT_POSTS));
+    saveState();
+    renderFeaturedBooks();
+    renderCatalogBooks();
+    renderAdminPanel();
+    renderCommunityPosts();
+    showToast('Varsayılan katalog ve orijinal kapaklar geri yüklendi.');
+  }
+
+  // 4. BİLDİRİM & SEPETE EKLENDİ POP-UP SİSTEMİ
+  function showToast(message, type = 'success') {
+    const container = document.getElementById('toastContainer');
+    if (!container) return;
+
+    const toast = document.createElement('div');
+    const borderClass = type === 'warning' ? 'border-amber-400/50 text-amber-300' : 'border-emerald-400/50 text-emerald-300';
+    toast.className = `pointer-events-auto bg-night/95 backdrop-blur-md border ${borderClass} rounded-2xl px-4 py-3 shadow-2xl flex items-center justify-between gap-3 text-xs font-semibold transition-all`;
+    toast.innerHTML = `
+                <span>${message}</span>
+                <button type="button" onclick="this.parentElement.remove()" class="text-silver hover:text-white cursor-pointer">✕</button>
+            `;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 3500);
+  }
+
+  function showCartAddedPopup(book) {
+    const container = document.getElementById('toastContainer');
+    if (!container) return;
+
+    const popup = document.createElement('div');
+    popup.className = 'pointer-events-auto bg-night/95 backdrop-blur-md border border-gold/50 rounded-2xl p-4 shadow-2xl space-y-3 transition-all';
+    popup.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">✓ Sepete Eklendi!</span>
+                    <button type="button" onclick="this.closest('div.pointer-events-auto').remove()" class="text-silver hover:text-cream text-xs cursor-pointer">✕</button>
+                </div>
+                <div class="flex items-center gap-3">
+                    <img src="${book.coverImage || ''}" onerror="this.style.display='none'" class="w-10 h-14 rounded-lg object-cover border border-white/10">
+                    <div class="min-w-0 flex-1">
+                        <p class="font-serif text-sm font-bold text-cream truncate">${book.title}</p>
+                        <p class="text-[11px] text-gold font-semibold">${book.price} TL</p>
+                    </div>
+                    <button type="button" onclick="openCartPage('items'); this.closest('div.pointer-events-auto').remove()" class="px-3.5 py-2 rounded-full bg-gold hover:bg-goldHover text-obsidian font-bold text-[11px] whitespace-nowrap cursor-pointer">
+                        Sepete Git →
+                    </button>
+                </div>
+            `;
+    container.appendChild(popup);
+    setTimeout(() => popup.remove(), 4500);
+  }
+
+  // 5. GÖRÜNÜM (SAYFA) GEÇİŞLERİ
+  function switchView(viewName) {
+    if (viewName === 'admin' && !isAdminLoggedIn) {
+      openAuthModal('admin');
+      return;
+    }
+    if (viewName === 'account' && !currentUser) {
+      openAuthModal('login');
+      return;
+    }
+
+    document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+    const target = document.getElementById(`view-${viewName}`);
+    if (target) {
+      target.classList.remove('hidden');
+    }
+
+    if (viewName === 'home') {
+      renderFeaturedBooks();
+    } else if (viewName === 'catalog') {
+      renderCatalogBooks();
+    } else if (viewName === 'cart') {
+      renderCartItems();
+    } else if (viewName === 'account') {
+      renderAccountPage();
+    } else if (viewName === 'community') {
+      populateCommunityBookSelect();
+      renderCommunityPosts();
+    } else if (viewName === 'admin') {
+      renderAdminPanel();
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    lucide.createIcons();
+  }
+
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobileMenu');
+    if (menu) menu.classList.toggle('hidden');
+  }
+
+  // 6. KİTAP KARTI OLUŞTURUCU & FAVORİ SİSTEMİ
+  function isWishlisted(bookId) {
+    return wishlist.includes(bookId);
+  }
+
+  function updateWishlistBadge() {
+    const badge = document.getElementById('headerWishlistBadge');
+    if (badge) badge.textContent = wishlist.length;
+  }
+
+  function toggleWishlist(bookId, event) {
+    if (event) event.stopPropagation();
+    const idx = wishlist.indexOf(bookId);
+    const book = books.find(b => b.id === bookId);
+
+    if (idx === -1) {
+      wishlist.push(bookId);
+      showToast(`"${book ? book.title : 'Eser'}" favorilere eklendi.`);
+    } else {
+      wishlist.splice(idx, 1);
+      showToast(`"${book ? book.title : 'Eser'}" favorilerden çıkarıldı.`, 'warning');
+    }
+
+    saveState();
+    updateWishlistBadge();
+    renderFeaturedBooks();
+    renderCatalogBooks();
+
+    // Eğer tam sayfa ürün detayı açıksa kalp ikonunu anında güncelle
+    if (currentDetailBookId === bookId && !document.getElementById('view-detail').classList.contains('hidden')) {
+      openBookModal(bookId, false);
+    }
+    if (!document.getElementById('wishlistModal').classList.contains('hidden')) {
+      renderWishlistModal();
+    }
+  }
+
+  function createBookCardHTML(book) {
+    const liked = isWishlisted(book.id);
+    const stats = getBookRatingStats(book);
+
+    return `
+                <article onclick="openBookModal(${book.id})" class="group bg-night border border-white/10 hover:border-gold/40 rounded-3xl p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 cursor-pointer relative">
+                    <div>
+                        <div class="relative h-64 rounded-2xl overflow-hidden cover-${book.theme || 'sandman'} border border-white/10 mb-4 flex items-center justify-center">
+                            ${book.coverImage
+      ? `<img src="${book.coverImage}" onerror="this.style.display='none'" alt="${book.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
+      : `<span class="font-serif text-xl font-bold text-cream px-4 text-center">${book.title}</span>`
+    }
+                            <button type="button" onclick="toggleWishlist(${book.id}, event)" title="${liked ? 'Favorilerden Çıkar' : 'Favorilere Ekle'}" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/15 flex items-center justify-center text-base transition-transform hover:scale-110 cursor-pointer ${liked ? 'text-rose-500' : 'text-cream/80 hover:text-rose-400'}">
+                                ${liked ? '♥' : '♡'}
+                            </button>
+                            ${book.stock <= 0 ? `<span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-red-500/90 text-white text-[10px] font-bold">Tükendi</span>` : ''}
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-nebula/70 border border-white/10 text-[10px] font-semibold text-gold">${book.category}</span>
+                            <span class="text-[11px] text-gold font-semibold">★ ${stats.avg} <span class="text-silver/70 font-normal">(${stats.count})</span></span>
+                        </div>
+
+                        <h3 class="font-serif text-lg font-bold text-cream group-hover:text-gold transition-colors line-clamp-1">${book.title}</h3>
+                        <p class="text-xs text-silver mt-0.5 line-clamp-1">${book.author}</p>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 mt-4 border-t border-white/5">
+                        <span class="font-serif text-lg font-bold text-cream">${book.price} TL</span>
+                        <button type="button" onclick="event.stopPropagation(); addToCart(${book.id})" class="px-4 py-2 rounded-full bg-gold hover:bg-goldHover text-obsidian font-bold text-xs transition-colors cursor-pointer">
+                            Satın Al ↗
+                        </button>
+                    </div>
+                </article>
+            `;
+  }
+
+  function renderFeaturedBooks() {
+    const grid = document.getElementById('featuredBooksGrid');
+    if (!grid) return;
+    const featured = books.filter(b => b.featured).slice(0, 4);
+    grid.innerHTML = featured.map(createBookCardHTML).join('');
+    lucide.createIcons();
+  }
+
+  // 7. KATALOG & ARAMA
+  function openCatalog(category = 'Tümü') {
+    activeCatalogCategory = category;
+    switchView('catalog');
+  }
+
+  function filterCatalogCategory(category) {
+    activeCatalogCategory = category;
+    renderCatalogBooks();
+  }
+
+  function handleHeaderSearch(event) {
+    event.preventDefault();
+    const desktopVal = document.getElementById('headerSearchInput')?.value || '';
+    const mobileVal = document.getElementById('mobileSearchInput')?.value || '';
+    const query = (desktopVal || mobileVal).trim();
+
+    activeCatalogCategory = 'Tümü';
+    switchView('catalog');
+    const catInput = document.getElementById('catalogSearchInput');
+    if (catInput) catInput.value = query;
+    renderCatalogBooks();
+  }
+
+  function renderCatalogBooks() {
+    const grid = document.getElementById('catalogBooksGrid');
+    const titleEl = document.getElementById('catalogTitle');
+    const countEl = document.getElementById('catalogCountLabel');
+    if (!grid) return;
+
+    document.querySelectorAll('.cat-pill').forEach(btn => {
+      const isSelected = btn.dataset.cat === activeCatalogCategory;
+      btn.className = isSelected
+        ? 'cat-pill px-4 py-2 rounded-full text-xs font-bold bg-gold text-obsidian border border-gold cursor-pointer'
+        : 'cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-night text-silver border border-white/10 hover:text-cream cursor-pointer';
+    });
+
+    if (titleEl) {
+      titleEl.textContent = activeCatalogCategory === 'Tümü' ? 'Tüm Evrenler' : `${activeCatalogCategory} Arşivi`;
+    }
+
+    const q = (document.getElementById('catalogSearchInput')?.value || '').toLowerCase().trim();
+    const genre = document.getElementById('catalogGenreFilter')?.value || 'Tümü';
+    const sort = document.getElementById('catalogSortFilter')?.value || 'default';
+
+    let list = books.filter(b => {
+      const matchCat = activeCatalogCategory === 'Tümü' || b.category === activeCatalogCategory;
+      const matchGenre = genre === 'Tümü' || b.genre.toLowerCase().includes(genre.toLowerCase());
+      const matchQuery = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
+      return matchCat && matchGenre && matchQuery;
+    });
+
+    if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+    if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+    if (sort === 'rating-desc') list.sort((a, b) => Number(getBookRatingStats(b).avg) - Number(getBookRatingStats(a).avg));
+
+    if (countEl) countEl.textContent = `${list.length} eser listeleniyor`;
+
+    if (list.length === 0) {
+      grid.innerHTML = `<div class="col-span-full bg-night border border-white/10 rounded-3xl p-10 text-center text-sm text-silver">Aradığınız kriterlere uygun eser bulunamadı.</div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(createBookCardHTML).join('');
+    lucide.createIcons();
+  }
+
+  // 8. TAM SAYFA ÜRÜN DETAY GÖRÜNÜMÜ (openBookModal -> view-detail)
+  function openBookModal(bookId, scrollTop = true) {
+    const book = books.find(b => b.id === bookId);
+    if (!book) return;
+
+    currentDetailBookId = book.id;
+    const container = document.getElementById('view-detail');
+    if (!container) return;
+
+    const liked = isWishlisted(book.id);
+    const stats = getBookRatingStats(book);
+    const reviews = book.reviews || [];
+
+    container.innerHTML = `
+                <!-- Üst Breadcrumb & Geri Dön -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-white/10">
+                    <div class="flex items-center gap-2 text-xs text-silver">
+                        <button type="button" onclick="switchView('home')" class="hover:text-gold cursor-pointer">Ana Sayfa</button>
+                        <span>/</span>
+                        <button type="button" onclick="openCatalog('${book.category}')" class="hover:text-gold cursor-pointer">${book.category}</button>
+                        <span>/</span>
+                        <span class="text-cream font-semibold">${book.title}</span>
+                    </div>
+                    <button type="button" onclick="openCatalog('${book.category}')" class="px-4 py-2 rounded-full bg-night border border-white/10 hover:border-gold/40 text-xs font-semibold text-cream cursor-pointer">
+                        ← Kataloğa Dön
+                    </button>
+                </div>
+
+                <!-- Üst Ürün Vitrin Alanı -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-14">
+                    <!-- Sol: Büyük Kapak Görseli -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="relative aspect-[3/4] max-w-md mx-auto rounded-3xl overflow-hidden cover-${book.theme || 'sandman'} border border-white/15 shadow-2xl flex items-center justify-center">
+                            ${book.coverImage
+      ? `<img src="${book.coverImage}" onerror="this.style.display='none'" alt="${book.title}" class="w-full h-full object-cover">`
+      : `<span class="font-serif text-3xl font-bold text-cream px-6 text-center">${book.title}</span>`
+    }
+                            <button type="button" onclick="toggleWishlist(${book.id}, event)" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-obsidian/85 backdrop-blur-md border border-white/15 flex items-center justify-center text-xl transition-transform hover:scale-110 cursor-pointer ${liked ? 'text-rose-500' : 'text-cream hover:text-rose-400'}" title="Favorilere Ekle/Çıkar">
+                                ${liked ? '♥' : '♡'}
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 max-w-md mx-auto text-center text-[11px] text-silver">
+                            <div class="p-2.5 rounded-2xl bg-night border border-white/5">✓ Bandrollü Eser</div>
+                            <div class="p-2.5 rounded-2xl bg-night border border-white/5">⚡ 24 Saatte Kargo</div>
+                            <div class="p-2.5 rounded-2xl bg-night border border-white/5">🛡️ Koruyucu Paket</div>
+                        </div>
+                    </div>
+
+                    <!-- Sağ: Bilgiler, Künye & Satın Alma -->
+                    <div class="lg:col-span-7 bg-night border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6">
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-nebula text-gold text-xs font-bold">${book.category}</span>
+                                <span class="px-3 py-1 rounded-full bg-obsidian border border-white/10 text-silver text-xs">${book.genre}</span>
+                                <span class="px-3 py-1 rounded-full ${book.stock > 0 ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-red-500/10 text-red-400 border-red-500/20'} border text-xs font-semibold">
+                                    ${book.stock > 0 ? `Stokta (${book.stock} adet)` : 'Stokta Yok'}
+                                </span>
+                            </div>
+                            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-cream">${book.title}</h1>
+                            <p class="text-sm text-silver font-medium">${book.author} · <span class="text-silver/70">${book.publisher || 'Lunarch Seçkisi'}</span></p>
+                        </div>
+
+                        <!-- Yıldız Puanı -->
+                        <div class="flex items-center gap-3 pb-4 border-b border-white/10">
+                            ${renderStarsHTML(stats.avg, 'text-lg')}
+                            <span class="text-sm font-bold text-cream">${stats.avg}</span>
+                            <span class="text-xs text-silver">(${stats.count} okur değerlendirmesi)</span>
+                        </div>
+
+                        <!-- Fiyat Kutusu -->
+                        <div class="p-5 rounded-2xl bg-obsidian border border-white/10 flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <span class="text-[11px] text-silver block">Lunarch Özel Satış Fiyatı</span>
+                                <span class="font-serif text-3xl sm:text-4xl font-bold text-gold">${book.price} TL</span>
+                            </div>
+                            <span class="text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-full font-semibold">
+                                500 TL üzeri sepette kargo bedava
+                            </span>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-silver/90 leading-relaxed">
+                            ${book.description || 'Lunarch seçkisinde yer alan özel edisyon.'}
+                        </p>
+
+                        <!-- Eser Künyesi -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                            <div class="p-3 rounded-2xl bg-obsidian/70 border border-white/5">
+                                <span class="text-[10px] text-silver block">Yayınevi</span>
+                                <span class="text-xs font-bold text-cream mt-0.5 block truncate">${book.publisher || 'Lunarch'}</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-obsidian/70 border border-white/5">
+                                <span class="text-[10px] text-silver block">Sayfa Sayısı</span>
+                                <span class="text-xs font-bold text-cream mt-0.5 block">${book.pages || 240} Sayfa</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-obsidian/70 border border-white/5">
+                                <span class="text-[10px] text-silver block">Cilt Tipi</span>
+                                <span class="text-xs font-bold text-cream mt-0.5 block">Karton Kapak</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-obsidian/70 border border-white/5">
+                                <span class="text-[10px] text-silver block">Basım Dili</span>
+                                <span class="text-xs font-bold text-cream mt-0.5 block">Türkçe</span>
+                            </div>
+                        </div>
+
+                        <!-- Aksiyon Butonları -->
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <button type="button" id="detailAddToCartBtn" onclick="handleDetailAddToCart(${book.id})" class="flex-1 min-w-[180px] py-4 px-6 rounded-full bg-gold hover:bg-goldHover text-obsidian font-extrabold text-sm transition-all shadow-lg shadow-gold/15 cursor-pointer">
+                                Sepete Ekle
+                            </button>
+                            <button type="button" onclick="buyNowBook(${book.id})" class="flex-1 min-w-[160px] py-4 px-6 rounded-full bg-twilight hover:bg-nebula border border-gold/40 text-cream font-bold text-sm transition-all cursor-pointer">
+                                Hemen Al
+                            </button>
+                            <button type="button" onclick="toggleWishlist(${book.id}, event)" class="py-4 px-5 rounded-full bg-obsidian border border-white/10 hover:border-rose-400/50 text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer ${liked ? 'text-rose-400 border-rose-400/40' : 'text-cream'}">
+                                <span class="text-base leading-none">${liked ? '♥' : '♡'}</span>
+                                <span>${liked ? 'Favorilerde' : 'Favorile'}</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alt Bölüm: Okur Değerlendirmeleri & Yorum Yazma -->
+                <div class="bg-night border border-white/10 rounded-3xl p-6 sm:p-8 space-y-8">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
+                        <div>
+                            <span class="text-[10px] font-bold tracking-widest text-gold uppercase">OKUR DENEYİMLERİ</span>
+                            <h2 class="font-serif text-2xl font-bold text-cream mt-0.5">Değerlendirmeler (${stats.count})</h2>
+                        </div>
+                        <div class="flex items-center gap-4 bg-obsidian border border-white/10 rounded-2xl px-5 py-3">
+                            <span class="font-serif text-3xl font-bold text-gold">${stats.avg}</span>
+                            <div>
+                                ${renderStarsHTML(stats.avg, 'text-base')}
+                                <span class="text-[11px] text-silver block mt-0.5">5 üzerinden genel puan</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <!-- Yorum Formu -->
+                        <form onsubmit="submitBookReview(event, ${book.id})" class="lg:col-span-5 bg-obsidian border border-white/10 rounded-2xl p-5 space-y-4 h-fit">
+                            <h3 class="font-serif text-lg font-bold text-cream">Bu Eseri Değerlendir</h3>
+                            <div>
+                                <label class="text-xs text-silver block mb-1.5">Puanınız</label>
+                                <div class="flex items-center gap-1 text-2xl">
+                                    ${[1, 2, 3, 4, 5].map(s => `
+                                        <button type="button" data-star="${s}" onclick="setReviewRating(${s})" class="review-star-btn text-gold hover:scale-110 transition-transform cursor-pointer">★</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-xs text-silver block mb-1.5">Yorumunuz *</label>
+                                <textarea id="newBookReviewText" rows="3" required placeholder="Baskı kalitesi, çeviri ve hikaye hakkındaki düşünceleriniz..." class="w-full px-3.5 py-2.5 rounded-xl bg-night border border-white/10 text-xs text-cream focus:outline-none focus:border-gold/50"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-full bg-gold hover:bg-goldHover text-obsidian font-bold text-xs cursor-pointer">
+                                Değerlendirmeyi Yayınla
+                            </button>
+                        </form>
+
+                        <!-- Yorum Listesi -->
+                        <div class="lg:col-span-7 space-y-4">
+                            ${reviews.length === 0
+      ? `<div class="p-8 rounded-2xl bg-obsidian/60 border border-white/5 text-center text-xs text-silver">Bu eser için henüz değerlendirme yapılmamış. İlk yorumu sen bırak!</div>`
+      : reviews.map(rev => `
+                                    <div class="p-5 rounded-2xl bg-obsidian border border-white/10 space-y-2.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <div class="flex items-center gap-2 flex-wrap">
+                                                <span class="text-xs font-bold text-cream">${rev.user}</span>
+                                                ${rev.verified ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-semibold">✓ Satın Aldı</span>` : ''}
+                                                <span class="text-[11px] text-silver/60">· ${rev.date}</span>
+                                            </div>
+                                            <div class="flex items-center gap-3">
+                                                ${renderStarsHTML(rev.rating, 'text-xs')}
+                                                ${isAdminLoggedIn ? `<button type="button" onclick="deleteBookReview(${book.id}, ${rev.id})" class="px-2.5 py-1 rounded bg-red-500/15 text-red-400 text-[10px] font-bold hover:bg-red-500/25 cursor-pointer">Yorumu Sil</button>` : ''}
+                                            </div>
+                                        </div>
+                                        <p class="text-xs text-silver/90 leading-relaxed">${rev.comment}</p>
+                                        <div class="pt-1">
+                                            <button type="button" onclick="toggleReviewHelpful(${book.id}, ${rev.id})" class="text-[11px] text-silver hover:text-gold flex items-center gap-1.5 cursor-pointer">
+                                                <span>👍 Faydalı Buldum</span>
+                                                <span class="text-cream font-semibold">(${rev.likes || 0})</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                `).join('')
+    }
+                        </div>
+                    </div>
+                </div>
+            `;
+
+    document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+    container.classList.remove('hidden');
+    if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+    lucide.createIcons();
+  }
+
+  function handleDetailAddToCart(bookId) {
+    const added = addToCart(bookId, true);
+    if (!added) return;
+    const btn = document.getElementById('detailAddToCartBtn');
+    if (btn) {
+      btn.textContent = '✓ Sepete Eklendi!';
+      btn.classList.remove('bg-gold', 'hover:bg-goldHover', 'text-obsidian');
+      btn.classList.add('bg-emerald-500', 'text-white');
+      setTimeout(() => {
+        btn.textContent = 'Sepete Ekle';
+        btn.classList.remove('bg-emerald-500', 'text-white');
+        btn.classList.add('bg-gold', 'hover:bg-goldHover', 'text-obsidian');
+      }, 1800);
+    }
+  }
+
+  function buyNowBook(bookId) {
+    const added = addToCart(bookId, false);
+    if (added) {
+      openCartPage('checkout');
+    }
+  }
+
+  // 9. TAM SAYFA SEPET & SATIN ALMA FONKSİYONLARI
+  function openCartPage(step = 'items') {
+    switchView('cart');
+    renderCartItems();
+    if (step === 'checkout' && cart.length > 0) {
+      goToCheckoutStep();
+    } else {
+      showCartStep('items');
+    }
+  }
+
+  function showCartStep(step) {
+    const mainLayout = document.getElementById('cartMainLayout');
+    const itemsStep = document.getElementById('cartItemsStep');
+    const checkoutStep = document.getElementById('cartCheckoutStep');
+    const successStep = document.getElementById('cartSuccessStep');
+    const proceedBtn = document.getElementById('proceedCheckoutBtn');
+
+    const tabItems = document.getElementById('stepTabItems');
+    const tabCheckout = document.getElementById('stepTabCheckout');
+    const tabSuccess = document.getElementById('stepTabSuccess');
+
+    if (step === 'success') {
+      if (mainLayout) mainLayout.classList.add('hidden');
+      if (successStep) successStep.classList.remove('hidden');
+      if (tabSuccess) tabSuccess.className = 'px-3.5 py-2 rounded-full bg-emerald-500 text-obsidian font-bold';
+      return;
+    }
+
+    if (mainLayout) mainLayout.classList.remove('hidden');
+    if (successStep) successStep.classList.add('hidden');
+
+    if (step === 'checkout') {
+      if (itemsStep) itemsStep.classList.add('hidden');
+      if (checkoutStep) checkoutStep.classList.remove('hidden');
+      if (proceedBtn) proceedBtn.classList.add('hidden');
+      if (tabItems) tabItems.className = 'px-3.5 py-2 rounded-full bg-night border border-white/10 text-silver cursor-pointer';
+      if (tabCheckout) tabCheckout.className = 'px-3.5 py-2 rounded-full bg-gold text-obsidian font-bold cursor-pointer';
+      prefillCheckoutUser();
+    } else {
+      if (itemsStep) itemsStep.classList.remove('hidden');
+      if (checkoutStep) checkoutStep.classList.add('hidden');
+      if (proceedBtn) proceedBtn.classList.remove('hidden');
+      if (tabItems) tabItems.className = 'px-3.5 py-2 rounded-full bg-gold text-obsidian font-bold cursor-pointer';
+      if (tabCheckout) tabCheckout.className = 'px-3.5 py-2 rounded-full bg-night border border-white/10 text-silver cursor-pointer';
+    }
+  }
+
+  function goToCheckoutStep() {
+    if (cart.length === 0) {
+      showToast('Ödeme adımına geçmek için sepetinize eser ekleyin.', 'warning');
+      return;
+    }
+    showCartStep('checkout');
+  }
+
+  function prefillCheckoutUser() {
+    if (!currentUser) return;
+    const nameEl = document.getElementById('custName');
+    const emailEl = document.getElementById('custEmail');
+    const phoneEl = document.getElementById('custPhone');
+    const cityEl = document.getElementById('custCity');
+    const addrEl = document.getElementById('custAddress');
+    if (nameEl && !nameEl.value) nameEl.value = currentUser.name || '';
+    if (emailEl && !emailEl.value) emailEl.value = currentUser.email || '';
+    if (phoneEl && !phoneEl.value && currentUser.phone) phoneEl.value = currentUser.phone;
+    if (cityEl && currentUser.city) cityEl.value = currentUser.city;
+    if (addrEl && !addrEl.value && currentUser.address) addrEl.value = currentUser.address;
+  }
+
+  function addToCart(bookId, showPopup = true) {
+    const book = books.find(b => b.id === bookId);
+    if (!book || book.stock <= 0) {
+      showToast('Bu eser şu anda stokta bulunmuyor.', 'warning');
+      return false;
+    }
+
+    const existing = cart.find(item => item.bookId === bookId);
+    if (existing) {
+      if (existing.qty >= book.stock) {
+        showToast(`Bu eserden en fazla ${book.stock} adet ekleyebilirsiniz.`, 'warning');
+        return false;
+      }
+      existing.qty += 1;
+    } else {
+      cart.push({ bookId: book.id, qty: 1 });
+    }
+
+    saveState();
+    updateCartBadge();
+    renderCartItems();
+    if (showPopup) {
+      showCartAddedPopup(book);
+    }
+    return true;
+  }
+
+  function updateCartBadge() {
+    const badge = document.getElementById('headerCartBadge');
+    if (!badge) return;
+    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+    badge.textContent = totalQty;
+  }
+
+  function updateCartQty(bookId, delta) {
+    const idx = cart.findIndex(item => item.bookId === bookId);
+    if (idx === -1) return;
+
+    const book = books.find(b => b.id === bookId);
+    const nextQty = cart[idx].qty + delta;
+
+    if (nextQty <= 0) {
+      cart.splice(idx, 1);
+    } else if (book && nextQty > book.stock) {
+      showToast(`Stokta en fazla ${book.stock} adet bulunuyor.`, 'warning');
+      return;
+    } else {
+      cart[idx].qty = nextQty;
+    }
+
+    saveState();
+    updateCartBadge();
+    renderCartItems();
+  }
+
+  function removeCartItem(bookId) {
+    cart = cart.filter(item => item.bookId !== bookId);
+    saveState();
+    updateCartBadge();
+    renderCartItems();
+  }
+
+  function applyCouponCode() {
+    const input = document.getElementById('couponCodeInput');
+    if (!input) return;
+    const code = input.value.trim().toUpperCase();
+
+    if (!code) {
+      showToast('Lütfen bir kupon kodu girin.', 'warning');
+      return;
+    }
+
+    if (VALID_COUPONS[code]) {
+      activeCoupon = { code, ...VALID_COUPONS[code] };
+      renderCartItems();
+      showToast(`"${code}" kuponu uygulandı (${activeCoupon.label}).`);
+    } else {
+      showToast('Geçersiz kupon kodu. LUNARCH10 veya EVREN20 deneyin.', 'warning');
+    }
+  }
+
+  function removeCouponCode() {
+    activeCoupon = null;
+    const input = document.getElementById('couponCodeInput');
+    if (input) input.value = '';
+    renderCartItems();
+    showToast('İndirim kuponu kaldırıldı.', 'warning');
+  }
+
+  function toggleGiftNoteBox(checked) {
+    const box = document.getElementById('giftNoteContainer');
+    if (box) box.classList.toggle('hidden', !checked);
+  }
+
+  function renderCartItems() {
+    const itemsContainer = document.getElementById('cartItemsStep');
+    const subtotalEl = document.getElementById('cartSubtotal');
+    const discountRow = document.getElementById('cartDiscountRow');
+    const discountEl = document.getElementById('cartDiscount');
+    const shippingEl = document.getElementById('cartShipping');
+    const totalEl = document.getElementById('cartTotal');
+    const freeShippingText = document.getElementById('freeShippingText');
+    const freeShippingBar = document.getElementById('freeShippingBar');
+    const proceedBtn = document.getElementById('proceedCheckoutBtn');
+    const couponBadge = document.getElementById('appliedCouponBadge');
+    const couponText = document.getElementById('appliedCouponText');
+
+    if (!itemsContainer) return;
+
+    if (cart.length === 0) {
+      itemsContainer.innerHTML = `
+                    <div class="bg-night border border-white/10 rounded-3xl p-10 text-center space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-obsidian border border-white/10 flex items-center justify-center text-gold mx-auto">
+                            <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-cream">Sepetiniz şu an boş</h3>
+                        <p class="text-xs sm:text-sm text-silver max-w-md mx-auto">
+                            Kitap, çizgi roman ve manga evrenlerindeki eserleri keşfederek sepetinize ekleyebilirsiniz.
+                        </p>
+                        <button type="button" onclick="openCatalog('Tümü')" class="px-6 py-3 rounded-full bg-gold hover:bg-goldHover text-obsidian font-bold text-xs sm:text-sm cursor-pointer">
+                            Evrenleri Keşfet →
+                        </button>
+                    </div>
+                `;
+      if (subtotalEl) subtotalEl.textContent = '0 TL';
+      if (discountRow) discountRow.classList.add('hidden');
+      if (shippingEl) shippingEl.textContent = '0 TL';
+      if (totalEl) totalEl.textContent = '0 TL';
+      if (freeShippingText) freeShippingText.textContent = '500 TL üzeri siparişlerde kargo ücretsiz!';
+      if (freeShippingBar) freeShippingBar.style.width = '0%';
+      if (proceedBtn) proceedBtn.disabled = true;
+      lucide.createIcons();
+      return;
+    }
+
+    if (proceedBtn) proceedBtn.disabled = false;
+
+    let subtotal = 0;
+    itemsContainer.innerHTML = cart.map(item => {
+      const book = books.find(b => b.id === item.bookId);
+      if (!book) return '';
+      const lineTotal = book.price * item.qty;
+      subtotal += lineTotal;
+
+      return `
+                    <div class="bg-night border border-white/10 rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div onclick="openBookModal(${book.id})" class="flex items-center gap-4 min-w-0 cursor-pointer">
+                            ${book.coverImage
+        ? `<img src="${book.coverImage}" onerror="this.style.display='none'" alt="${book.title}" class="w-16 h-22 rounded-xl object-cover border border-white/10 shrink-0">`
+        : `<div class="w-16 h-22 rounded-xl cover-${book.theme || 'sandman'} border border-white/10 shrink-0"></div>`
+      }
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-semibold uppercase tracking-wider text-gold">${book.category} · ${book.genre}</span>
+                                <h3 class="font-serif text-lg font-bold text-cream truncate hover:text-gold transition-colors">${book.title}</h3>
+                                <p class="text-xs text-silver truncate">${book.author}</p>
+                                <span class="text-xs text-silver/80 mt-1 block">Birim Fiyat: <strong class="text-cream">${book.price} TL</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between sm:justify-end gap-4 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/5">
+                            <div class="flex items-center gap-2 bg-obsidian border border-white/10 rounded-full px-2.5 py-1">
+                                <button type="button" onclick="updateCartQty(${book.id}, -1)" class="w-6 h-6 rounded-full hover:bg-white/10 text-cream font-bold text-xs cursor-pointer">−</button>
+                                <span class="w-6 text-center text-xs font-bold text-cream">${item.qty}</span>
+                                <button type="button" onclick="updateCartQty(${book.id}, 1)" class="w-6 h-6 rounded-full hover:bg-white/10 text-cream font-bold text-xs cursor-pointer">+</button>
+                            </div>
+                            <span class="font-serif text-lg font-bold text-gold min-w-[76px] text-right">${lineTotal} TL</span>
+                            <button type="button" onclick="removeCartItem(${book.id})" class="p-2 rounded-full bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs cursor-pointer" title="Ürünü Kaldır">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+                `;
+    }).join('');
+
+    let discountAmount = 0;
+    if (activeCoupon && VALID_COUPONS[activeCoupon.code]) {
+      discountAmount = Math.round(subtotal * activeCoupon.rate);
+      if (couponBadge && couponText) {
+        couponText.textContent = `${activeCoupon.code} (${activeCoupon.label})`;
+        couponBadge.classList.remove('hidden');
+      }
+    } else if (couponBadge) {
+      couponBadge.classList.add('hidden');
+    }
+
+    const discountedSubtotal = Math.max(0, subtotal - discountAmount);
+    const freeShippingThreshold = 500;
+    const shippingCost = discountedSubtotal >= freeShippingThreshold ? 0 : 39;
+    const grandTotal = discountedSubtotal + shippingCost;
+
+    if (subtotalEl) subtotalEl.textContent = `${subtotal} TL`;
+    if (discountRow && discountEl) {
+      if (discountAmount > 0) {
+        discountRow.classList.remove('hidden');
+        discountEl.textContent = `-${discountAmount} TL`;
+      } else {
+        discountRow.classList.add('hidden');
+      }
+    }
+    if (shippingEl) shippingEl.textContent = shippingCost === 0 ? 'Ücretsiz' : `${shippingCost} TL`;
+    if (totalEl) totalEl.textContent = `${grandTotal} TL`;
+
+    const pct = Math.min(100, Math.round((discountedSubtotal / freeShippingThreshold) * 100));
+    if (freeShippingBar) freeShippingBar.style.width = `${pct}%`;
+    if (freeShippingText) {
+      if (discountedSubtotal >= freeShippingThreshold) {
+        freeShippingText.innerHTML = `<strong class="text-emerald-400">Tebrikler!</strong> Ücretsiz kargo avantajını kazandınız.`;
+      } else {
+        const remaining = freeShippingThreshold - discountedSubtotal;
+        freeShippingText.innerHTML = `Ücretsiz kargo için <strong class="text-gold">${remaining} TL</strong> daha sepet ekle.`;
+      }
+    }
+
+    lucide.createIcons();
+  }
+
+  function completeOrder(event) {
+    event.preventDefault();
+    if (cart.length === 0) {
+      showToast('Sepetiniz boş olduğu için sipariş tamamlanamadı.', 'warning');
+      return;
+    }
+
+    const name = document.getElementById('custName').value.trim();
+    const email = document.getElementById('custEmail').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const city = document.getElementById('custCity').value;
+    const address = document.getElementById('custAddress').value.trim();
+    const payment = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'Kredi / Banka Kartı';
+    const giftWrap = document.getElementById('giftWrap').checked;
+    const giftNote = giftWrap ? (document.getElementById('giftNoteInput')?.value || '').trim() : '';
+
+    let subtotal = 0;
+    const orderItems = [];
+
+    cart.forEach(item => {
+      const book = books.find(b => b.id === item.bookId);
+      if (book) {
+        subtotal += book.price * item.qty;
+        orderItems.push({ title: book.title, qty: item.qty, price: book.price });
+        book.stock = Math.max(0, book.stock - item.qty);
+      }
+    });
+
+    const discountAmount = activeCoupon ? Math.round(subtotal * activeCoupon.rate) : 0;
+    const discountedSubtotal = Math.max(0, subtotal - discountAmount);
+    const shippingCost = discountedSubtotal >= 500 ? 0 : 39;
+    const total = discountedSubtotal + shippingCost;
+
+    const trackingCode = 'LNR-' + Math.floor(100000 + Math.random() * 900000);
+    const now = new Date();
+    const formattedDate = now.toLocaleDateString('tr-TR') + ' ' + now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+
+    orders.unshift({
+      id: trackingCode,
+      userId: currentUser ? currentUser.id : null,
+      date: formattedDate,
+      customer: { name, email, phone, city, address },
+      items: orderItems,
+      total,
+      payment,
+      giftWrap,
+      giftNote,
+      status: 'Hazırlanıyor'
+    });
+
+    // Üye giriş yaptıysa teslimat bilgilerini profiline de kaydet
+    if (currentUser) {
+      currentUser.phone = phone;
+      currentUser.city = city;
+      currentUser.address = address;
+      const uIdx = users.findIndex(u => u.id === currentUser.id);
+      if (uIdx !== -1) {
+        users[uIdx] = { ...users[uIdx], phone, city, address };
+      }
+    }
+
+    cart = [];
+    activeCoupon = null;
+    saveState();
+    updateCartBadge();
+    renderFeaturedBooks();
+
+    const trackingEl = document.getElementById('orderTrackingCode');
+    if (trackingEl) trackingEl.textContent = trackingCode;
+
+    event.target.reset();
+    if (document.getElementById('giftNoteContainer')) {
+      document.getElementById('giftNoteContainer').classList.add('hidden');
+    }
+    showCartStep('success');
+    showToast(`Siparişiniz alındı! Takip Kodu: ${trackingCode}`);
+  }
+
+  function resetCartAfterOrder() {
+    showCartStep('items');
+    renderCartItems();
+    switchView('home');
+  }
+
+  function goToAccountAfterOrder() {
+    const code = document.getElementById('orderTrackingCode')?.textContent || '';
+    showCartStep('items');
+    renderCartItems();
+    if (currentUser) {
+      switchView('account');
+    } else {
+      openOrderTrackingModal(code);
+    }
+  }
+
+  function spinUniverse() {
+    const deck = document.getElementById('tarotDeckArea');
+    const resultCard = document.getElementById('randomResultCard');
+    if (!deck || !resultCard) return;
+
+    resultCard.classList.add('hidden');
+    deck.classList.remove('hidden');
+    deck.querySelectorAll('.tarot-card').forEach(c => c.classList.add('shuffling'));
+
+    setTimeout(() => {
+      deck.querySelectorAll('.tarot-card').forEach(c => c.classList.remove('shuffling'));
+
+      let pool = books.filter(b => {
+        const catOk = rndPrefs.category === 'Fark etmez' || b.category === rndPrefs.category;
+        const genreOk = rndPrefs.genres.length === 0 || rndPrefs.genres.includes('Fark etmez') || rndPrefs.genres.some(g => b.genre.toLowerCase().includes(g.toLowerCase()));
+        let budgetOk = true;
+        if (rndPrefs.budget === '0-200') budgetOk = b.price <= 200;
+        if (rndPrefs.budget === '200-300') budgetOk = b.price > 200 && b.price <= 300;
+        if (rndPrefs.budget === '300+') budgetOk = b.price > 300;
+        const lenOk = rndPrefs.length === 'Fark etmez' || b.length === rndPrefs.length;
+        return catOk && genreOk && budgetOk && lenOk;
+      });
+
+      if (pool.length === 0) pool = books;
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+
+      deck.classList.add('hidden');
+      resultCard.classList.remove('hidden');
+      resultCard.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold tracking-widest text-gold uppercase">EVRENİN SEÇİMİ</span>
+                        <button type="button" onclick="spinUniverse()" class="text-xs text-silver hover:text-gold cursor-pointer">↻ Yeniden Çevir</button>
+                    </div>
+                    <div onclick="openBookModal(${chosen.id})" class="flex items-center gap-4 cursor-pointer">
+                        <img src="${chosen.coverImage || ''}" onerror="this.style.display='none'" class="w-20 h-28 rounded-xl object-cover border border-white/15 shrink-0">
+                        <div>
+                            <span class="text-[10px] text-gold font-semibold">${chosen.category} · ${chosen.genre}</span>
+                            <h3 class="font-serif text-xl font-bold text-cream mt-0.5">${chosen.title}</h3>
+                            <p class="text-xs text-silver">${chosen.author}</p>
+                            <span class="font-serif text-xl font-bold text-gold block mt-2">${chosen.price} TL</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-silver/90 leading-relaxed">${chosen.description}</p>
+                    <div class="flex gap-2 pt-2">
+                        <button type="button" onclick="addToCart(${chosen.id})" class="flex-1 py-3 rounded-full bg-gold hover:bg-goldHover text-obsidian font-bold text-xs cursor-pointer">Sepete Ekle</button>
+                        <button type="button" onclick="openBookModal(${chosen.id})" class="px-4 py-3 rounded-full bg-obsidian border border-white/10 text-xs font-semibold text-cream cursor-pointer">İncele</button>
+                    </div>
+                `;
+    }, 750);
+  }
+
+  // 12. BLOG & TOPLULUK SOHBETLERİ
+  function populateCommunityBookSelect() {
+    const sel = document.getElementById('postBookSelect');
+    if (!sel) return;
+    sel.innerHTML = `<option value="Genel Evren">Genel Evren</option>` + books.map(b => `<option value="${b.title}">${b.title}</option>`).join('');
+  }
+
+  function filterCommunityTag(tag) {
+    activeCommunityTag = tag;
+    document.querySelectorAll('.comm-tag-btn').forEach(btn => {
+      const active = btn.textContent.trim() === tag;
+      btn.className = active
+        ? 'comm-tag-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-gold text-obsidian cursor-pointer'
+        : 'comm-tag-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-night border border-white/10 text-silver cursor-pointer';
+    });
+    renderCommunityPosts();
+  }
+
+  function submitCommunityPost(event) {
+    event.preventDefault();
+    const title = document.getElementById('postTitle').value.trim();
+    const tag = document.getElementById('postTag').value;
+    const bookTitle = document.getElementById('postBookSelect').value;
+    const content = document.getElementById('postContent').value.trim();
+    const spoiler = document.getElementById('postSpoiler').checked;
+
+    if (!title || !content) return;
+
+    communityPosts.unshift({
+      id: Date.now(),
+      author: currentUser ? currentUser.name : 'Lunarch Okuru',
+      tag,
+      bookTitle,
+      title,
+      content,
+      spoiler,
+      likes: 1,
+      date: 'Az önce',
+      comments: []
+    });
+
+    saveState();
+    event.target.reset();
+    renderCommunityPosts();
+    showToast('Sohbet başlığınız yayınlandı!');
+  }
+
+  function togglePostLike(postId) {
+    const post = communityPosts.find(p => p.id === postId);
+    if (!post) return;
+    post.likes += 1;
+    saveState();
+    renderCommunityPosts();
+  }
+
+  function addPostComment(event, postId) {
+    event.preventDefault();
+    const input = document.getElementById(`commentInput-${postId}`);
+    const text = input ? input.value.trim() : '';
+    if (!text) return;
+
+    const post = communityPosts.find(p => p.id === postId);
+    if (!post) return;
+    post.comments.push({
+      user: currentUser ? currentUser.name : 'Lunarch Okuru',
+      text
+    });
+
+    saveState();
+    renderCommunityPosts();
+  }
+
+  function deleteCommunityPost(postId) {
+    communityPosts = communityPosts.filter(p => p.id !== postId);
+    saveState();
+    renderCommunityPosts();
+    showToast('Gönderi kaldırıldı.', 'warning');
+  }
+
+  function renderCommunityPosts() {
+    const feed = document.getElementById('communityFeed');
+    if (!feed) return;
+
+    const filtered = activeCommunityTag === 'Tümü'
+      ? communityPosts
+      : communityPosts.filter(p => p.tag === activeCommunityTag);
+
+    if (filtered.length === 0) {
+      feed.innerHTML = `<div class="bg-night border border-white/10 rounded-3xl p-8 text-center text-xs text-silver">Bu kategoride henüz sohbet bulunmuyor.</div>`;
+      return;
+    }
+
+    feed.innerHTML = filtered.map(post => `
+                <article class="bg-night border border-white/10 rounded-3xl p-6 space-y-4">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-nebula text-gold text-[10px] font-bold">${post.tag}</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-obsidian border border-white/10 text-silver text-[10px]">${post.bookTitle}</span>
+                            ${post.spoiler ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 text-[10px] font-bold">⚠ Spoiler</span>` : ''}
+                        </div>
+                        <div class="flex items-center gap-3 text-[11px] text-silver">
+                            <span>${post.author} · ${post.date}</span>
+                            ${isAdminLoggedIn ? `<button type="button" onclick="deleteCommunityPost(${post.id})" class="text-red-400 hover:underline font-bold cursor-pointer">Sil</button>` : ''}
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-cream">${post.title}</h3>
+                        <p class="text-xs sm:text-sm text-silver/90 mt-2 leading-relaxed">${post.content}</p>
+                    </div>
+
+                    <div class="flex items-center gap-4 pt-2 border-t border-white/5 text-xs">
+                        <button type="button" onclick="togglePostLike(${post.id})" class="text-gold hover:text-goldHover font-semibold flex items-center gap-1.5 cursor-pointer">
+                            <span>♥ Beğen</span>
+                            <span>(${post.likes})</span>
+                        </button>
+                        <span class="text-silver">💬 ${post.comments.length} Yorum</span>
+                    </div>
+
+                    <div class="space-y-2.5 pt-2">
+                        ${post.comments.map(c => `
+                            <div class="p-3 rounded-2xl bg-obsidian/80 border border-white/5 text-xs">
+                                <strong class="text-cream">${c.user}:</strong> <span class="text-silver">${c.text}</span>
+                            </div>
+                        `).join('')}
+                        <form onsubmit="addPostComment(event, ${post.id})" class="flex gap-2 pt-1">
+                            <input type="text" id="commentInput-${post.id}" placeholder="Sohbete yanıt yaz..." class="flex-1 px-3.5 py-2 rounded-full bg-obsidian border border-white/10 text-xs text-cream focus:outline-none focus:border-gold/50">
+                            <button type="submit" class="px-4 py-2 rounded-full bg-twilight hover:bg-nebula text-gold font-bold text-xs cursor-pointer">Gönder</button>
+                        </form>
+                    </div>
+                </article>
+            `).join('');
+  }
+
+  // 13. ÜYELİK & YÖNETİCİ GİRİŞ SİSTEMİ
+  function handleHeaderAuthClick() {
+    if (isAdminLoggedIn) {
+      switchView('admin');
+      return;
+    }
+    if (currentUser) {
+      switchView('account');
+      return;
+    }
+    openAuthModal('login');
+  }
+
+  function openAdminDirect() {
+    if (isAdminLoggedIn) {
+      switchView('admin');
+      return;
+    }
+    openAuthModal('admin');
+  }
+
+  function openAuthModal(defaultTab = 'login') {
+    if (defaultTab === 'admin' && isAdminLoggedIn) {
+      switchView('admin');
+      return;
+    }
+
+    const modal = document.getElementById('authModal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+
+    if (currentUser && defaultTab !== 'admin') {
+      closeAuthModal();
+      switchView('account');
+    } else {
+      document.getElementById('authModalTabs').classList.remove('hidden');
+      document.getElementById('userProfilePanel').classList.add('hidden');
+      switchAuthTab(defaultTab);
+    }
+  }
+
+  function closeAuthModal() {
+    const modal = document.getElementById('authModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function submitUserRegister(event) {
+    event.preventDefault();
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim().toLowerCase();
+    const password = document.getElementById('regPassword').value;
+
+    if (users.some(u => u.email === email)) {
+      showToast('Bu e-posta adresi zaten kayıtlı.', 'warning');
+      return;
+    }
+
+    const newUser = { id: Date.now(), name, email, password, phone: '', city: 'İstanbul', address: '' };
+    users.push(newUser);
+    currentUser = { id: newUser.id, name: newUser.name, email: newUser.email, phone: '', city: 'İstanbul', address: '' };
+    saveState();
+    updateUserHeaderUI();
+    closeAuthModal();
+    switchView('account');
+    showToast(`Hoş geldin ${name}! Üyeliğin oluşturuldu.`);
+  }
+
+  function submitUserLogin(event) {
+    event.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+    const password = document.getElementById('loginPassword').value;
+
+    const found = users.find(u => u.email === email && u.password === password);
+    if (!found) {
+      showToast('E-posta veya şifre hatalı. Yeni hesap oluşturabilirsiniz.', 'warning');
+      return;
+    }
+
+    currentUser = {
+      id: found.id,
+      name: found.name,
+      email: found.email,
+      phone: found.phone || '',
+      city: found.city || 'İstanbul',
+      address: found.address || ''
+    };
+    saveState();
+    updateUserHeaderUI();
+    closeAuthModal();
+    switchView('account');
+    showToast(`Tekrar hoş geldin, ${found.name}!`);
+  }
+
+  function logoutUser() {
+    currentUser = null;
+    saveState();
+    updateUserHeaderUI();
+    closeAuthModal();
+    switchView('home');
+    showToast('Hesabınızdan çıkış yapıldı.', 'warning');
+  }
+
+  function saveUserProfile(event) {
+    event.preventDefault();
+    if (!currentUser) return;
+    const name = document.getElementById('accName').value.trim();
+    const phone = document.getElementById('accPhone').value.trim();
+    const city = document.getElementById('accCity').value;
+    const address = document.getElementById('accAddress').value.trim();
+
+    currentUser = { ...currentUser, name, phone, city, address };
+    const uIdx = users.findIndex(u => u.id === currentUser.id);
+    if (uIdx !== -1) {
+      users[uIdx] = { ...users[uIdx], name, phone, city, address };
+    }
+
+    saveState();
+    updateUserHeaderUI();
+    renderAccountPage();
+    showToast('Profil ve teslimat bilgileriniz güncellendi.');
+  }
+
+  function cancelUserOrder(orderId) {
+    const ord = orders.find(o => o.id === orderId);
+    if (!ord || ord.status !== 'Hazırlanıyor') return;
+    ord.status = 'İptal Edildi';
+    ord.items.forEach(item => {
+      const book = books.find(b => b.title === item.title);
+      if (book) book.stock += item.qty;
+    });
+    saveState();
+    renderAccountPage();
+    showToast(`${orderId} numaralı sipariş iptal edildi.`, 'warning');
+  }
+
+  function renderAccountPage() {
+    if (!currentUser) return;
+    const initial = (currentUser.name || 'L').charAt(0).toUpperCase();
+    document.getElementById('accountAvatarInitial').textContent = initial;
+    document.getElementById('accountWelcomeTitle').textContent = `Hoş geldin, ${currentUser.name}`;
+    document.getElementById('accountSidebarName').textContent = currentUser.name;
+    document.getElementById('accountSidebarEmail').textContent = currentUser.email;
+
+    document.getElementById('accName').value = currentUser.name || '';
+    document.getElementById('accEmail').value = currentUser.email || '';
+    document.getElementById('accPhone').value = currentUser.phone || '';
+    document.getElementById('accCity').value = currentUser.city || 'İstanbul';
+    document.getElementById('accAddress').value = currentUser.address || '';
+
+    const myOrders = orders.filter(o =>
+      o.userId === currentUser.id ||
+      (o.customer && o.customer.email && o.customer.email.toLowerCase() === currentUser.email.toLowerCase())
+    );
+
+    document.getElementById('accountOrdersCount').textContent = myOrders.length;
+    const listEl = document.getElementById('accountOrdersList');
+    if (!listEl) return;
+
+    if (myOrders.length === 0) {
+      listEl.innerHTML = `
+                    <div class="bg-night border border-white/10 rounded-3xl p-10 text-center space-y-4">
+                        <p class="text-sm text-silver">Henüz hesabınıza bağlı bir sipariş bulunmuyor.</p>
+                        <button type="button" onclick="openCatalog('Tümü')" class="px-6 py-3 rounded-full bg-gold hover:bg-goldHover text-obsidian font-bold text-xs cursor-pointer">
+                            Evrenleri Keşfetmeye Başla
+                        </button>
+                    </div>
+                `;
+      return;
+    }
+
+    const steps = ['Hazırlanıyor', 'Kargoya Verildi', 'Teslim Edildi'];
+
+    listEl.innerHTML = myOrders.map(ord => {
+      const isCancelled = ord.status === 'İptal Edildi';
+      const currentStepIdx = steps.indexOf(ord.status);
+
+      return `
+                    <div class="bg-night border border-white/10 rounded-3xl p-6 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-widest text-silver block">SİPARİŞ KODU</span>
+                                <span class="font-mono text-lg font-bold text-gold">${ord.id}</span>
+                                <span class="text-xs text-silver ml-2">· ${ord.date}</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold ${isCancelled ? 'bg-red-500/15 text-red-400' : ord.status === 'Teslim Edildi' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-gold/15 text-gold'}">
+                                    ${ord.status}
+                                </span>
+                                <span class="font-serif text-xl font-bold text-cream">${ord.total} TL</span>
+                            </div>
+                        </div>
+
+                        <!-- Kargo İlerleme Çubuğu -->
+                        ${!isCancelled ? `
+                            <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+                                ${steps.map((st, idx) => `
+                                    <div class="p-2.5 rounded-xl border ${idx <= currentStepIdx ? 'bg-nebula/70 border-gold/40 text-cream font-bold' : 'bg-obsidian/60 border-white/5 text-silver/60'}">
+                                        ${idx <= currentStepIdx ? '✓ ' : ''}${st}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+
+                        <!-- Sipariş İçeriği -->
+                        <div class="space-y-2">
+                            ${ord.items.map(i => `
+                                <div class="flex items-center justify-between text-xs bg-obsidian/70 border border-white/5 rounded-xl px-4 py-2.5">
+                                    <span class="text-cream font-semibold">${i.title} <span class="text-silver font-normal">× ${i.qty}</span></span>
+                                    <span class="text-gold font-bold">${i.price * i.qty} TL</span>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Teslimat & İşlem Alt Barı -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-silver">
+                            <div>
+                                <span>Teslimat: <strong class="text-cream">${ord.customer.city}</strong> — ${ord.customer.address}</span>
+                                ${ord.giftWrap ? `<span class="text-amber-400 block mt-0.5">🎁 Hediye Paketi ${ord.giftNote ? `("${ord.giftNote}")` : ''}</span>` : ''}
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="openOrderTrackingModal('${ord.id}')" class="px-3.5 py-2 rounded-full bg-obsidian border border-white/10 hover:border-gold/40 text-cream font-semibold cursor-pointer">
+                                    Detaylı Takip
+                                </button>
+                                ${ord.status === 'Hazırlanıyor' ? `
+                                    <button type="button" onclick="cancelUserOrder('${ord.id}')" class="px-3.5 py-2 rounded-full bg-red-500/15 hover:bg-red-500/25 text-red-400 font-semibold cursor-pointer">
+                                        Siparişi İptal Et
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+    }).join('');
+  }
+
+  function switchAuthTab(tab) {
+    document.getElementById('userProfilePanel').classList.add('hidden');
+    document.getElementById('authModalTabs').classList.remove('hidden');
+
+    const forms = {
+      login: document.getElementById('userLoginForm'),
+      register: document.getElementById('userRegisterForm'),
+      admin: document.getElementById('adminLoginForm')
+    };
+    const tabs = {
+      login: document.getElementById('tabBtnLogin'),
+      register: document.getElementById('tabBtnRegister'),
+      admin: document.getElementById('tabBtnAdmin')
+    };
+
+    Object.keys(forms).forEach(k => {
+      if (forms[k]) forms[k].classList.toggle('hidden', k !== tab);
+      if (tabs[k]) {
+        tabs[k].className = k === tab
+          ? 'flex-1 py-2 rounded-full text-xs font-bold bg-gold text-obsidian cursor-pointer'
+          : 'flex-1 py-2 rounded-full text-xs font-semibold text-silver cursor-pointer';
+      }
+    });
+  }
+
+  function updateUserHeaderUI() {
+    const label = document.getElementById('headerAuthLabel');
+    if (!label) return;
+    if (isAdminLoggedIn) {
+      label.textContent = 'Admin Paneli';
+    } else if (currentUser) {
+      label.textContent = currentUser.name.split(' ')[0];
+    } else {
+      label.textContent = 'Giriş Yap';
+    }
+  }
+
+  function submitAdminLogin(event) {
+    event.preventDefault();
+    const user = document.getElementById('adminUsername').value.trim().toLowerCase();
+    const pass = document.getElementById('adminPassword').value.trim();
+
+    if (user === 'admin' && pass === 'lunarch2026') {
+      isAdminLoggedIn = true;
+      saveState();
+      updateUserHeaderUI();
+      closeAuthModal();
+      switchView('admin');
+      showToast('Yönetici oturumu açıldı.');
+    } else {
+      showToast('Hatalı yönetici bilgileri! (admin / lunarch2026)', 'warning');
+    }
+  }
+
+  function logoutAdmin() {
+    isAdminLoggedIn = false;
+    saveState();
+    updateUserHeaderUI();
+    switchView('home');
+    showToast('Yönetici oturumu kapatıldı.', 'warning');
+  }
+
+  // 13.5 DEĞERLENDİRME & RASTGELE SEÇİM YARDIMCILARI
+  let selectedReviewRating = 5;
+
+  function getBookRatingStats(book) {
+    const reviews = book.reviews || [];
+    if (reviews.length === 0) return { avg: '5.0', count: 0 };
+    const sum = reviews.reduce((acc, r) => acc + (Number(r.rating) || 5), 0);
+    return { avg: (sum / reviews.length).toFixed(1), count: reviews.length };
+  }
+
+  function renderStarsHTML(rating, sizeClass = 'text-sm') {
+    const rounded = Math.round(Number(rating) || 5);
+    let html = `<span class="inline-flex items-center gap-0.5 ${sizeClass} text-gold">`;
+    for (let i = 1; i <= 5; i++) {
+      html += `<span>${i <= rounded ? '★' : '☆'}</span>`;
+    }
+    html += `</span>`;
+    return html;
+  }
+
+  function setReviewRating(star) {
+    selectedReviewRating = star;
+    document.querySelectorAll('.review-star-btn').forEach(btn => {
+      const s = Number(btn.dataset.star);
+      btn.classList.toggle('text-gold', s <= star);
+      btn.classList.toggle('text-silver/40', s > star);
+    });
+  }
+
+  function submitBookReview(event, bookId) {
+    event.preventDefault();
+    const book = books.find(b => b.id === bookId);
+    const textEl = document.getElementById('newBookReviewText');
+    const comment = textEl ? textEl.value.trim() : '';
+    if (!book || !comment) return;
+
+    if (!book.reviews) book.reviews = [];
+    book.reviews.unshift({
+      id: Date.now(),
+      user: currentUser ? currentUser.name : 'Lunarch Okuru',
+      rating: selectedReviewRating,
+      date: new Date().toLocaleDateString('tr-TR'),
+      verified: !!currentUser,
+      likes: 0,
+      comment
+    });
+
+    selectedReviewRating = 5;
+    saveState();
+    openBookModal(bookId, false);
+    showToast('Değerlendirmeniz yayınlandı!');
+  }
+
+  function toggleReviewHelpful(bookId, reviewId) {
+    const book = books.find(b => b.id === bookId);
+    const rev = book?.reviews?.find(r => r.id === reviewId);
+    if (!rev) return;
+    rev.likes = (rev.likes || 0) + 1;
+    saveState();
+    openBookModal(bookId, false);
+  }
+
+  function deleteBookReview(bookId, reviewId) {
+    const book = books.find(b => b.id === bookId);
+    if (!book || !book.reviews) return;
+    book.reviews = book.reviews.filter(r => r.id !== reviewId);
+    saveState();
+    if (!document.getElementById('view-detail').classList.contains('hidden')) {
+      openBookModal(bookId, false);
+    }
+    if (!document.getElementById('view-admin').classList.contains('hidden')) {
+      renderAdminReviews();
+    }
+    showToast('Okur yorumu silindi.', 'warning');
+  }
+
+  function selectSinglePill(groupId, btn, value) {
+    const group = document.getElementById(groupId);
+    if (!group) return;
+    group.querySelectorAll('.rnd-pill').forEach(el => {
+      el.className = 'rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-cream border border-white/10 cursor-pointer';
+      el.textContent = el.textContent.replace(/^✓\s*/, '');
+    });
+    btn.className = 'rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-gold text-obsidian border border-gold cursor-pointer';
+    if (!btn.textContent.startsWith('✓')) btn.textContent = '✓ ' + btn.textContent;
+
+    if (groupId === 'rndCatGroup') rndPrefs.category = value;
+    if (groupId === 'rndBudgetGroup') rndPrefs.budget = value;
+    if (groupId === 'rndLengthGroup') rndPrefs.length = value;
+  }
+
+  function toggleMultiPill(btn, genre) {
+    const idx = rndPrefs.genres.indexOf(genre);
+    if (idx === -1) {
+      rndPrefs.genres.push(genre);
+      btn.className = 'rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-gold text-obsidian border border-gold cursor-pointer';
+      if (!btn.textContent.startsWith('✓')) btn.textContent = '✓ ' + btn.textContent;
+    } else {
+      rndPrefs.genres.splice(idx, 1);
+      btn.className = 'rnd-pill px-4 py-2 rounded-full text-xs font-semibold bg-obsidian text-cream border border-white/10 cursor-pointer';
+      btn.textContent = btn.textContent.replace(/^✓\s*/, '');
+    }
+  }
+
+  function submitAdminLogin(event) {
+    event.preventDefault();
+    const user = document.getElementById('adminUsername').value.trim().toLowerCase();
+    const pass = document.getElementById('adminPassword').value.trim();
+
+    if (user === 'admin' && pass === 'lunarch2026') {
+      isAdminLoggedIn = true;
+      saveState();
+      updateUserHeaderUI();
+      closeAuthModal();
+      switchView('admin');
+      showToast('Yönetici oturumu açıldı.');
+    } else {
+      showToast('Hatalı yönetici bilgileri! (admin / lunarch2026)', 'warning');
+    }
+  }
+
+  function logoutAdmin() {
+    isAdminLoggedIn = false;
+    saveState();
+    updateUserHeaderUI();
+    switchView('home');
+    showToast('Yönetici oturumu kapatıldı.', 'warning');
+  }
+
+  // 14. ADMIN PANELİ YÖNETİMİ
+  function switchAdminTab(tab) {
+    document.getElementById('adminBooksSection').classList.toggle('hidden', tab !== 'books');
+    document.getElementById('adminOrdersSection').classList.toggle('hidden', tab !== 'orders');
+    document.getElementById('adminReviewsSection').classList.toggle('hidden', tab !== 'reviews');
+
+    const map = {
+      books: document.getElementById('adminTabBooks'),
+      orders: document.getElementById('adminTabOrders'),
+      reviews: document.getElementById('adminTabReviews')
+    };
+    Object.keys(map).forEach(k => {
+      if (map[k]) {
+        map[k].className = k === tab
+          ? 'px-5 py-2.5 rounded-full bg-gold text-obsidian font-bold text-xs cursor-pointer'
+          : 'px-5 py-2.5 rounded-full bg-night border border-white/10 text-silver font-semibold text-xs cursor-pointer';
+      }
+    });
+
+    if (tab === 'reviews') renderAdminReviews();
+  }
+
+  let uploadedBase64Cover = '';
+
+  function previewAdminCoverUrl(url) {
+    const box = document.getElementById('admCoverPreviewBox');
+    const img = document.getElementById('admCoverPreviewImg');
+    if (!box || !img) return;
+    if (url && url.trim().startsWith('http')) {
+      img.src = url.trim();
+      box.classList.remove('hidden');
+    } else if (!uploadedBase64Cover) {
+      box.classList.add('hidden');
+    }
+  }
+
+  function handleAdminFileUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      uploadedBase64Cover = e.target.result;
+      const box = document.getElementById('admCoverPreviewBox');
+      const img = document.getElementById('admCoverPreviewImg');
+      if (img && box) {
+        img.src = uploadedBase64Cover;
+        box.classList.remove('hidden');
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function saveAdminBook(event) {
+    event.preventDefault();
+    const editId = Number(document.getElementById('editBookId').value);
+    const title = document.getElementById('admTitle').value.trim();
+    const author = document.getElementById('admAuthor').value.trim();
+    const category = document.getElementById('admCategory').value;
+    const genre = document.getElementById('admGenre').value.trim();
+    const price = Number(document.getElementById('admPrice').value);
+    const stock = Number(document.getElementById('admStock').value);
+    const urlInput = document.getElementById('admCoverUrl').value.trim();
+    const description = document.getElementById('admDesc').value.trim();
+    const featured = document.getElementById('admFeatured').checked;
+
+    const finalCover = uploadedBase64Cover || urlInput;
+
+    if (editId) {
+      const idx = books.findIndex(b => b.id === editId);
+      if (idx !== -1) {
+        books[idx] = {
+          ...books[idx],
+          title, author, category, genre, price, stock, description, featured,
+          coverImage: finalCover || books[idx].coverImage
+        };
+        showToast(`"${title}" güncellendi.`);
+      }
+    } else {
+      books.unshift({
+        id: Date.now(),
+        title,
+        author,
+        publisher: 'Lunarch Seçkisi',
+        category,
+        genre,
+        price,
+        stock,
+        pages: 280,
+        length: 'Orta',
+        theme: category === 'Manga' ? 'berserk' : category === 'Çizgi Roman' ? 'sandman' : 'dune',
+        coverImage: finalCover,
+        featured,
+        description: description || `${author} kaleminden ${title}.`,
+        reviews: []
+      });
+      showToast(`"${title}" kataloğa eklendi.`);
+    }
+
+    saveState();
+    resetAdminBookForm();
+    renderAdminPanel();
+    renderFeaturedBooks();
+  }
+
+  function editAdminBook(bookId) {
+    const book = books.find(b => b.id === bookId);
+    if (!book) return;
+
+    document.getElementById('editBookId').value = book.id;
+    document.getElementById('admTitle').value = book.title;
+    document.getElementById('admAuthor').value = book.author;
+    document.getElementById('admCategory').value = book.category;
+    document.getElementById('admGenre').value = book.genre;
+    document.getElementById('admPrice').value = book.price;
+    document.getElementById('admStock').value = book.stock;
+    document.getElementById('admCoverUrl').value = book.coverImage && book.coverImage.startsWith('http') ? book.coverImage : '';
+    document.getElementById('admDesc').value = book.description || '';
+    document.getElementById('admFeatured').checked = !!book.featured;
+
+    document.getElementById('adminFormTitle').textContent = 'Eseri Düzenle';
+    document.getElementById('adminSubmitBookBtn').textContent = 'Değişiklikleri Kaydet';
+    document.getElementById('cancelEditBookBtn').classList.remove('hidden');
+
+    if (book.coverImage) {
+      document.getElementById('admCoverPreviewImg').src = book.coverImage;
+      document.getElementById('admCoverPreviewBox').classList.remove('hidden');
+    }
+  }
+
+  function resetAdminBookForm() {
+    document.getElementById('adminBookForm').reset();
+    document.getElementById('editBookId').value = '';
+    uploadedBase64Cover = '';
+    document.getElementById('admCoverPreviewBox').classList.add('hidden');
+    document.getElementById('adminFormTitle').textContent = 'Yeni Eser Ekle';
+    document.getElementById('adminSubmitBookBtn').textContent = 'Eseri Kataloğa Kaydet';
+    document.getElementById('cancelEditBookBtn').classList.add('hidden');
+  }
+
+  function quickAdjustStock(bookId, delta) {
+    const book = books.find(b => b.id === bookId);
+    if (!book) return;
+    book.stock = Math.max(0, book.stock + delta);
+    saveState();
+    renderAdminPanel();
+  }
+
+  function deleteAdminBook(bookId) {
+    books = books.filter(b => b.id !== bookId);
+    saveState();
+    renderAdminPanel();
+    renderFeaturedBooks();
+    showToast('Eser katalogdan silindi.', 'warning');
+  }
+
+  function updateOrderStatus(orderId, newStatus) {
+    const ord = orders.find(o => o.id === orderId);
+    if (!ord) return;
+    ord.status = newStatus;
+    saveState();
+    renderAdminPanel();
+    showToast(`Sipariş durumu "${newStatus}" olarak güncellendi.`);
+  }
+
+  function renderAdminPanel() {
+    const revenue = orders.reduce((sum, o) => sum + o.total, 0);
+    const lowStockCount = books.filter(b => b.stock < 5).length;
+
+    document.getElementById('statRevenue').textContent = `${revenue} TL`;
+    document.getElementById('statOrders').textContent = orders.length;
+    document.getElementById('statBooks').textContent = books.length;
+    document.getElementById('statLowStock').textContent = lowStockCount;
+
+    const tbody = document.getElementById('adminBooksTableBody');
+    if (tbody) {
+      tbody.innerHTML = books.map(b => `
+                    <tr class="hover:bg-white/[0.02]">
+                        <td class="py-3.5 px-2">
+                            <div class="flex items-center gap-3">
+                                <img src="${b.coverImage || ''}" onerror="this.style.display='none'" class="w-9 h-12 rounded object-cover border border-white/10 shrink-0">
+                                <div>
+                                    <span class="font-bold text-cream block">${b.title}</span>
+                                    <span class="text-[11px] text-silver">${b.author}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-2 text-silver">${b.category}</td>
+                        <td class="py-3.5 px-2 font-bold text-gold">${b.price} TL</td>
+                        <td class="py-3.5 px-2">
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="quickAdjustStock(${b.id}, -1)" class="w-6 h-6 rounded bg-obsidian border border-white/10 text-xs text-silver hover:text-cream cursor-pointer">-</button>
+                                <span class="w-7 text-center font-semibold ${b.stock < 5 ? 'text-amber-400' : 'text-cream'}">${b.stock}</span>
+                                <button type="button" onclick="quickAdjustStock(${b.id}, 1)" class="w-6 h-6 rounded bg-obsidian border border-white/10 text-xs text-silver hover:text-cream cursor-pointer">+</button>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-2 text-right whitespace-nowrap">
+                            <div class="inline-flex items-center gap-2">
+                                <button type="button" onclick="editAdminBook(${b.id})" class="px-3 py-1.5 rounded-lg bg-twilight hover:bg-nebula text-gold font-semibold cursor-pointer">Düzenle</button>
+                                <button type="button" onclick="deleteAdminBook(${b.id})" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-400 font-semibold cursor-pointer">Sil</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+    }
+
+    const ordersBody = document.getElementById('adminOrdersTableBody');
+    if (ordersBody) {
+      if (orders.length === 0) {
+        ordersBody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-silver">Henüz sipariş bulunmuyor.</td></tr>`;
+      } else {
+        ordersBody.innerHTML = orders.map(o => `
+                        <tr>
+                            <td class="py-3.5 px-2">
+                                <span class="font-mono font-bold text-gold block">${o.id}</span>
+                                <span class="text-[11px] text-silver">${o.date}</span>
+                            </td>
+                            <td class="py-3.5 px-2">
+                                <span class="font-bold text-cream block">${o.customer.name}</span>
+                                <span class="text-[11px] text-silver">${o.customer.city} · ${o.customer.phone}</span>
+                                ${o.giftWrap ? `<span class="text-[10px] text-amber-400 block mt-0.5">🎁 Hediye Paketi ${o.giftNote ? `("${o.giftNote}")` : ''}</span>` : ''}
+                            </td>
+                            <td class="py-3.5 px-2 text-silver">
+                                ${o.items.map(i => `${i.title} (x${i.qty})`).join(', ')}
+                            </td>
+                            <td class="py-3.5 px-2 font-bold text-cream">${o.total} TL</td>
+                            <td class="py-3.5 px-2">
+                                <select onchange="updateOrderStatus('${o.id}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-obsidian border border-white/10 text-xs text-cream">
+                                    <option value="Hazırlanıyor" ${o.status === 'Hazırlanıyor' ? 'selected' : ''}>Hazırlanıyor</option>
+                                    <option value="Kargoya Verildi" ${o.status === 'Kargoya Verildi' ? 'selected' : ''}>Kargoya Verildi</option>
+                                    <option value="Teslim Edildi" ${o.status === 'Teslim Edildi' ? 'selected' : ''}>Teslim Edildi</option>
+                                </select>
+                            </td>
+                        </tr>
+                    `).join('');
+      }
+    }
+  }
+
+  function renderAdminReviews() {
+    const container = document.getElementById('adminReviewsList');
+    if (!container) return;
+    const query = (document.getElementById('adminReviewSearch')?.value || '').toLowerCase().trim();
+
+    const allReviews = [];
+    books.forEach(b => {
+      (b.reviews || []).forEach(r => {
+        allReviews.push({ bookId: b.id, bookTitle: b.title, ...r });
+      });
+    });
+
+    const filtered = allReviews.filter(r =>
+      !query ||
+      r.bookTitle.toLowerCase().includes(query) ||
+      r.user.toLowerCase().includes(query) ||
+      r.comment.toLowerCase().includes(query)
+    );
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<div class="p-6 rounded-2xl bg-obsidian text-center text-xs text-silver">Eşleşen okur değerlendirmesi bulunamadı.</div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(r => `
+                <div class="p-4 rounded-2xl bg-obsidian border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2.5 py-0.5 rounded-full bg-nebula text-gold text-[10px] font-bold">${r.bookTitle}</span>
+                            <span class="text-xs font-bold text-cream">${r.user}</span>
+                            <span class="text-[11px] text-silver">· ${r.date} · ★ ${r.rating}</span>
+                        </div>
+                        <p class="text-xs text-silver/90">${r.comment}</p>
+                    </div>
+                    <button type="button" onclick="deleteBookReview(${r.bookId}, ${r.id})" class="px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-400 font-bold text-xs whitespace-nowrap cursor-pointer">
+                        Yorumu Sil
+                    </button>
+                </div>
+            `).join('');
+  }
+
+  // 15. FAVORİLER & KARGO TAKİP MODALLARI
+  function openWishlistModal() {
+    const modal = document.getElementById('wishlistModal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    renderWishlistModal();
+  }
+
+  function closeWishlistModal() {
+    const modal = document.getElementById('wishlistModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function renderWishlistModal() {
+    const container = document.getElementById('wishlistItemsContainer');
+    if (!container) return;
+
+    const favBooks = books.filter(b => wishlist.includes(b.id));
+    if (favBooks.length === 0) {
+      container.innerHTML = `<div class="text-center py-10 text-xs text-silver">Henüz favori listenize eser eklemediniz.</div>`;
+      return;
+    }
+
+    container.innerHTML = favBooks.map(b => `
+                <div class="p-3.5 rounded-2xl bg-obsidian border border-white/10 flex items-center justify-between gap-4">
+                    <div onclick="closeWishlistModal(); openBookModal(${b.id})" class="flex items-center gap-3 cursor-pointer min-w-0">
+                        <img src="${b.coverImage || ''}" onerror="this.style.display='none'" class="w-12 h-16 rounded-lg object-cover shrink-0">
+                        <div class="min-w-0">
+                            <h4 class="font-serif text-base font-bold text-cream truncate">${b.title}</h4>
+                            <p class="text-xs text-silver truncate">${b.author}</p>
+                            <span class="text-xs font-bold text-gold">${b.price} TL</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="addToCart(${b.id})" class="px-3.5 py-2 rounded-full bg-gold text-obsidian font-bold text-xs cursor-pointer">Sepete Ekle</button>
+                        <button type="button" onclick="toggleWishlist(${b.id}, event)" class="p-2 rounded-full bg-red-500/15 text-red-400 text-xs cursor-pointer" title="Kaldır">✕</button>
+                    </div>
+                </div>
+            `).join('');
+  }
+
+  function openOrderTrackingModal(prefillCode = '') {
+    const modal = document.getElementById('orderTrackingModal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    if (prefillCode) {
+      document.getElementById('trackingSearchInput').value = prefillCode;
+      renderTrackingResult(prefillCode);
+    }
+  }
+
+  function closeOrderTrackingModal() {
+    const modal = document.getElementById('orderTrackingModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function searchOrderTracking(event) {
+    event.preventDefault();
+    const code = document.getElementById('trackingSearchInput').value.trim().toUpperCase();
+    renderTrackingResult(code);
+  }
+
+  function renderTrackingResult(code) {
+    const box = document.getElementById('trackingResultBox');
+    if (!box) return;
+    const found = orders.find(o => o.id === code);
+    if (!found) {
+      box.innerHTML = `<span class="text-amber-400 font-semibold">"${code}" koduna ait sipariş bulunamadı.</span>`;
+      return;
+    }
+    box.innerHTML = `
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono font-bold text-gold">${found.id}</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-bold">${found.status}</span>
+                    </div>
+                    <p class="text-cream font-semibold">${found.customer.name} · ${found.customer.city}</p>
+                    <p class="text-silver">Ürünler: ${found.items.map(i => `${i.title} (x${i.qty})`).join(', ')}</p>
+                    <p class="text-gold font-bold">Toplam: ${found.total} TL (${found.payment})</p>
+                </div>
+            `;
+  }
+
+  function handleNewsletter(event) {
+    event.preventDefault();
+    const input = document.getElementById('newsletterEmail');
+    if (input && input.value.trim()) {
+      showToast('Lunarch aylık evren seçkisine abone oldunuz!');
+      input.value = '';
+    }
+  }
+
+  // 16. BAŞLANGIÇ YÜKLEMESİ
+  window.onload = function() {
+    loadState();
+    updateCartBadge();
+    updateWishlistBadge();
+    updateUserHeaderUI();
+    renderFeaturedBooks();
+    lucide.createIcons();
+  };
+</script>
+</body>
+</html>
